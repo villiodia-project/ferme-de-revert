@@ -9,6 +9,8 @@ Site web de la Ferme de Revert
 
 - `images/` : aussi une photo par fromage (carrousel et liste des prix).
 
+- `images/ardoise.webp` : la texture d’ardoise utilisée en fond.
+
 ## Rubriques
 
 - Accueil, avec l'indication d'ouverture du magasin en direct
