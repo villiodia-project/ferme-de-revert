@@ -9,7 +9,7 @@ Site web de la Ferme de Revert
 
 - `images/` : aussi une photo par fromage (carrousel et liste des prix).
 
-- `images/ardoise.webp` : la texture d’ardoise utilisée en fond.
+- `images/ardoise.webp` (2560 × 1440, paysage) et `images/ardoise-mobile.webp` (900 × 1950, téléphone tenu droit) : la grande ardoise unique en fond, image de synthèse calculée pour le site.
 
 ## Rubriques
 

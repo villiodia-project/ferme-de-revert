@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ferme de Revert · Fromages fermiers à Méry (Savoie)</title>
 <meta name="description" content="Vente directe à la ferme à Méry, en Savoie : tomme, raclette, Fromage de Revert et Beaufort Chalet d’Alpage au lait de nos vaches tarines. Ouvert mercredi, vendredi et samedi.">
-<meta name="theme-color" content="#23272B">
+<meta name="theme-color" content="#11151A">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Ferme de Revert">
 <meta property="og:title" content="Ferme de Revert · Fromages fermiers à Méry (Savoie)">
 <meta property="og:description" content="Tomme, raclette, Fromage de Revert et Beaufort Chalet d’Alpage, en vente directe à la ferme.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2323272B'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23E9C46A'/%3E%3Cpath d='M32 32H55V22L46 13Z' fill='%2323272B'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="images/ardoise.webp" type="image/webp">
+<link rel="preload" as="image" href="images/ardoise.webp" type="image/webp" media="(min-width:720px), (orientation:landscape)">
+<link rel="preload" as="image" href="images/ardoise-mobile.webp" type="image/webp" media="(max-width:719px) and (orientation:portrait)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap">
@@ -53,8 +54,7 @@
   --craie:#F5F3EE;
   --craie-2:#C9CDD1;
   --or:#E9C46A;
-  --pierre:url("images/ardoise.webp"); /* texture d'ardoise, répétée sans raccord */
-  --bord:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27640%27%20height%3D%2722%27%20viewBox%3D%270%200%20640%2022%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27o%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%20gradientUnits%3D%27objectBoundingBox%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23000%27%20stop-opacity%3D%27.6%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23000%27%20stop-opacity%3D%270%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%27M0%206L23%207L31%204L58%205L74%208L103%207L110%2010L139%208L171%209L180%205L214%206L238%204L247%207L281%208L309%206L318%209L352%2010L377%207L404%208L413%204L446%205L473%207L481%205L512%208L541%209L549%206L583%205L607%208L640%206L640%2022L0%2022Z%27%20fill%3D%27url(%23o)%27%2F%3E%3Cpath%20d%3D%27M0%206L23%207L31%204L58%205L74%208L103%207L110%2010L139%208L171%209L180%205L214%206L238%204L247%207L281%208L309%206L318%209L352%2010L377%207L404%208L413%204L446%205L473%207L481%205L512%208L541%209L549%206L583%205L607%208L640%206L640%200L0%200Z%27%20fill%3D%27%23aebccb%27%20fill-opacity%3D%27.07%27%2F%3E%3Cpath%20d%3D%27M0%206L23%207L31%204L58%205L74%208L103%207L110%2010L139%208L171%209L180%205L214%206L238%204L247%207L281%208L309%206L318%209L352%2010L377%207L404%208L413%204L446%205L473%207L481%205L512%208L541%209L549%206L583%205L607%208L640%206%27%20fill%3D%27none%27%20stroke%3D%27%23aab8c6%27%20stroke-opacity%3D%27.5%27%20stroke-width%3D%271.2%27%2F%3E%3C%2Fsvg%3E");
+  --pierre:url("images/ardoise.webp"); /* la grande ardoise du fond */
   --taille:polygon(0 7px,8px 0,22% 2px,24% 0,61% 1px,calc(100% - 13px) 0,100% 10px,calc(100% - 3px) 34%,100% 36%,calc(100% - 1px) 78%,100% calc(100% - 8px),calc(100% - 10px) 100%,68% calc(100% - 3px),66% 100%,31% calc(100% - 1px),11px 100%,0 calc(100% - 12px),3px 57%,0 54%,1px 22%);
   --display:'DM Serif Display', Georgia, 'Times New Roman', serif;
   --body:'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -63,7 +63,20 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--ardoise) var(--pierre) repeat;background-size:1024px 1024px;color:var(--craie);font-family:var(--body);font-size:18px;line-height:1.6}
+html{background:var(--ardoise)}
+/* Fond plein écran : une seule grande ardoise, fixe pendant le défilement et jamais répétée.
+   Un voile léger au centre garde le texte lisible. */
+body::before{content:"";position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(9,12,16,0) 6%,rgba(9,12,16,.2) 28%,rgba(9,12,16,.2) 72%,rgba(9,12,16,0) 94%),
+    var(--pierre) 50% 50%/cover no-repeat}
+@media (max-width:719px){
+  body::before{background:linear-gradient(rgba(9,12,16,.18),rgba(9,12,16,.18)),var(--pierre) 50% 50%/cover no-repeat}
+}
+@media (max-width:719px) and (orientation:portrait){
+  :root{--pierre:url("images/ardoise-mobile.webp")}
+}
+body{margin:0;color:var(--craie);font-family:var(--body);font-size:18px;line-height:1.6}
 a{color:var(--or);text-underline-offset:.18em}
 a:hover{color:var(--craie)}
 :focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:4px}
@@ -146,7 +159,7 @@ p{margin:0;text-wrap:pretty}
 
 /* Sections */
 section{position:relative;padding:72px 0;scroll-margin-top:var(--nav-h)}
-section::before,footer::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:var(--bord) repeat-x;pointer-events:none}
+section::before,footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(190,208,226,.34) 18%,rgba(190,208,226,.34) 82%,transparent);pointer-events:none}
 section .wrap{display:flex;flex-direction:column;gap:28px}
 section h2{font-size:clamp(36px,6vw,54px)}
 .titre{display:flex;flex-direction:column;gap:10px}
@@ -295,21 +308,16 @@ tr.aujourdhui th,tr.aujourdhui td{color:var(--or);border-bottom-color:var(--or)}
 
 footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px;text-align:center}
 
-/* En-tête et menu : la même pierre, un ton plus sombre */
-.nav,.js .nav nav{background:linear-gradient(rgba(8,11,14,.38),rgba(8,11,14,.38)),var(--ardoise) var(--pierre);background-size:auto,1024px 1024px}
+/* En-tête et menu : un aplat sombre et calme */
+.nav{background:#11151a}
+.js .nav nav{background:#11151a}
 .nav{border-bottom-color:rgba(170,184,198,.28);box-shadow:0 6px 16px rgba(0,0,0,.35)}
 @media (min-width:720px){.js .nav nav{background:none}}
 
 /* Plaques : des morceaux d'ardoise aux bords taillés */
 .ouverture,.calcul,.chiffres li,.saison,.dsh-card{border:0;border-radius:0;clip-path:var(--taille);
-  background:linear-gradient(165deg,rgba(160,180,200,.13),rgba(160,180,200,.05) 45%,rgba(0,0,0,.12)),var(--ardoise-2) var(--pierre);
-  background-size:auto,1024px 1024px;
+  background:linear-gradient(165deg,rgba(160,182,206,.15),rgba(160,182,206,.06) 45%,rgba(0,0,0,.1)),rgba(24,29,35,.86);
   box-shadow:inset 0 1px 0 rgba(215,228,240,.22),inset 1px 0 0 rgba(215,228,240,.1),inset 0 -4px 0 rgba(0,0,0,.38),inset -2px 0 0 rgba(0,0,0,.28)}
-.ouverture{background-position:0 0,-310px -140px}
-.calcul{background-position:0 0,-620px -380px}
-.chiffres li:nth-child(2),.saison:nth-child(2){background-position:0 0,-400px -610px}
-.chiffres li:nth-child(3){background-position:0 0,-780px -230px}
-
 /* Deux clous de couvreur sur l'ardoise du magasin */
 .ouverture{position:relative;padding-top:38px}
 .ouverture::before,.ouverture::after{content:"";position:absolute;top:13px;width:11px;height:11px;border-radius:50%;
