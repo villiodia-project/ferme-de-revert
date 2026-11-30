@@ -5,6 +5,10 @@ Site web de la Ferme de Revert
 
 - `index.html` : le site complet, sur une seule page (styles et scripts inclus). Il s'ouvre directement dans un navigateur, sans installation.
 
+- `images/chateau-de-revert.jpg` : la photo du château (rubrique « Nous trouver »). À mettre en ligne avec la page.
+
+- `images/` : aussi une photo par fromage (carrousel et liste des prix).
+
 ## Rubriques
 
 - Accueil, avec l'indication d'ouverture du magasin en direct
@@ -13,7 +17,14 @@ Site web de la Ferme de Revert
 - Commander (avec un calculateur de raclette)
 - Nous trouver (adresse, horaires, contact)
 
+## Mettre à jour
+
+- **Fromages, prix et photos** : modifier uniquement la liste `prix-liste` dans `index.html`. Le carrousel et le calculateur la suivent.
+- **Horaires** : à modifier à quatre endroits (carte « Le magasin », tableau « Nous trouver », `creneaux` dans le script, données structurées en tête de fichier), ainsi que dans la balise `description`.
+- **Adresse et téléphone** : rechercher et remplacer dans `index.html`.
+
 ## À faire
 
-- Remplacer les dessins des meules par de vraies photos
-- Ajouter les mentions légales
+- Remplacer à terme les petites photos (tomme, Beaufort) par des fichiers plus grands
+- Ajouter les mentions légales (dont le crédit de la photo du château)
+- Ajouter une image de partage (`og:image`) et l'adresse définitive du site (`canonical`)

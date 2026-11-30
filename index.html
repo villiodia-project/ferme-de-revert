@@ -3,172 +3,306 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ferme de Revert</title>
+<title>Ferme de Revert · Fromages fermiers à Méry (Savoie)</title>
+<meta name="description" content="Vente directe à la ferme à Méry, en Savoie : tomme, raclette, Fromage de Revert et Beaufort Chalet d’Alpage au lait de nos vaches tarines. Ouvert mercredi, vendredi et samedi.">
+<meta name="theme-color" content="#23272B">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Ferme de Revert">
+<meta property="og:title" content="Ferme de Revert · Fromages fermiers à Méry (Savoie)">
+<meta property="og:description" content="Tomme, raclette, Fromage de Revert et Beaufort Chalet d’Alpage, en vente directe à la ferme.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2323272B'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23E9C46A'/%3E%3Cpath d='M32 32H55V22L46 13Z' fill='%2323272B'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "Ferme de Revert",
+  "legalName": "GAEC de Bellecôte",
+  "description": "Fromages fermiers au lait de vaches tarines, en vente directe à la ferme.",
+  "telephone": "+33601292370",
+  "email": "lesfromagesdebellecote@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "8 rue des Sérarges, Le Revert",
+    "postalCode": "73420",
+    "addressLocality": "Méry",
+    "addressRegion": "Savoie",
+    "addressCountry": "FR"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday", "Friday"], "opens": "16:00", "closes": "19:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "12:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "15:00", "closes": "19:00" }
+  ]
+}
+</script>
+<script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
   /* Ardoise de fromager : fond anthracite, craie claire, un seul accent doré.
-     Mise en page : une colonne centrale de 920px, sections séparées par un filet. */
+     Mise en page : une colonne centrale, sections séparées par un filet. */
   color-scheme: dark;
   --ardoise:#23272B;
   --ardoise-2:#2C3136;
   --filet:#4A5056;
+  --filet-fort:#868E96; /* contours des champs : contraste suffisant sur l'ardoise */
   --craie:#F5F3EE;
   --craie-2:#C9CDD1;
   --or:#E9C46A;
   --display:'DM Serif Display', Georgia, 'Times New Roman', serif;
   --body:'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --nav-h:68px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--ardoise);color:var(--craie);font-family:var(--body);font-size:18px;line-height:1.6}
-a{color:var(--or)}
+a{color:var(--or);text-underline-offset:.18em}
 a:hover{color:var(--craie)}
 :focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:4px}
 h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
-p{margin:0}
-.wrap{max-width:920px;margin:0 auto;padding:0 24px}
-.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--or)}
+p{margin:0;text-wrap:pretty}
+.wrap{max-width:1008px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--or)}
+.evitement{position:absolute;left:12px;top:-80px;z-index:20;background:var(--or);color:var(--ardoise);padding:10px 16px;border-radius:8px;font-weight:700}
+.evitement:focus{top:12px;color:var(--ardoise)}
 
 /* Navigation */
-.nav{position:sticky;top:0;z-index:5;background:var(--ardoise);border-bottom:1px solid var(--filet)}
-.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:14px;padding-bottom:14px}
-.brand{font-family:var(--display);font-size:24px;color:var(--craie);text-decoration:none}
-.nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px}
-.nav ul a{color:var(--craie-2);text-decoration:none;font-size:16px;font-weight:500}
-.nav ul a:hover{color:var(--or)}
+.nav{position:sticky;top:0;z-index:10;background:var(--ardoise);border-bottom:1px solid var(--filet)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:67px}
+.brand{display:inline-flex;align-items:center;min-height:44px;font-family:var(--display);font-size:24px;line-height:1.1;color:var(--craie);text-decoration:none;white-space:nowrap}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px 26px}
+.nav ul a{display:flex;align-items:center;min-height:44px;color:var(--craie-2);text-decoration:none;font-size:16px;font-weight:500}
+.nav ul a:hover,.nav ul a[aria-current]{color:var(--or)}
+.nav ul a[aria-current]{box-shadow:inset 0 -2px 0 var(--or)}
+.nav-mobile{display:none;gap:8px}
+.nav-mobile > *{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--or);font:700 15px var(--body);text-decoration:none;cursor:pointer}
+.nav-mobile .nav-appel{width:44px;padding:0;background:var(--or);color:var(--ardoise)}
+.nav-appel svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav-appel:hover{background:var(--craie);border-color:var(--craie);color:var(--ardoise)}
+.nav-menu{display:none;background:transparent;color:var(--or)}
+.js .nav-menu{display:inline-flex}
+@media (max-width:719px){
+  .nav-mobile{display:flex}
+  .brand{font-size:22px}
+  .nav .wrap{flex-wrap:wrap;padding-left:16px;padding-right:16px}
+  .nav nav{width:100%}
+  .nav ul{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;padding-bottom:8px}
+  /* Avec JavaScript : le menu s'ouvre par le bouton, par-dessus la page */
+  .js .nav nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--ardoise);border-bottom:1px solid var(--filet);box-shadow:0 18px 30px rgba(0,0,0,.35)}
+  .js .nav.ouvert nav{display:block}
+  .js .nav ul{grid-template-columns:1fr;padding:6px 16px 14px;max-height:calc(100svh - 68px);overflow:auto}
+  .js .nav ul a{min-height:52px;font-size:18px;border-bottom:1px solid var(--filet)}
+  .js .nav ul li:last-child a{border-bottom:0}
+  .js .nav ul a[aria-current]{box-shadow:none}
+  html:not(.js) .nav{position:static}
+}
+@media (max-width:359px){
+  .brand{font-size:19px}
+  .nav-mobile > .nav-menu{padding:0 11px}
+}
 
 /* En-tête */
-.hero{padding:72px 0 64px;text-align:center}
-.hero .wrap{display:flex;flex-direction:column;align-items:center;gap:20px}
-.hero h1{font-size:clamp(56px,11vw,124px)}
+.hero{padding:72px 0 80px;scroll-margin-top:var(--nav-h)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:center}
+.hero-texte{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.hero h1{font-size:clamp(56px,10vw,108px);line-height:1}
 .trait{width:120px;height:3px;background:var(--or)}
-.hero p.lead{max-width:62ch;font-size:20px;color:var(--craie-2)}
-.statut{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--filet);border-radius:999px;padding:8px 18px;font-size:16px;font-weight:500}
-.statut .point{width:10px;height:10px;border-radius:50%;background:var(--craie-2)}
-.statut.ouvert{border-color:var(--or)}
-.statut.ouvert .point{background:var(--or)}
-.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid var(--or)}
+.hero p.lead{max-width:52ch;font-size:20px;color:var(--craie-2)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border-radius:999px;font-weight:700;font-size:17px;text-align:center;text-decoration:none;border:2px solid var(--or);transition:background .2s,color .2s,border-color .2s,transform .1s}
+.btn:active{transform:translateY(1px)}
 .btn.plein{background:var(--or);color:var(--ardoise)}
 .btn.plein:hover{background:var(--craie);border-color:var(--craie);color:var(--ardoise)}
 .btn.contour{color:var(--or)}
 .btn.contour:hover{color:var(--craie);border-color:var(--craie)}
+.ouverture{background:var(--ardoise-2);border:1px solid var(--filet);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:16px}
+.ouverture h2{font-size:28px}
+.statut{display:flex;align-items:flex-start;gap:10px;border:2px solid var(--filet);border-radius:12px;padding:10px 14px;font-size:16px;font-weight:500;line-height:1.4}
+.statut .point{flex:none;width:10px;height:10px;margin-top:6px;border-radius:50%;background:var(--craie-2)}
+.statut.ouvert{border-color:var(--or)}
+.statut.ouvert .point{background:var(--or)}
+.statut[hidden]{display:none}
+.ouverture table{font-size:16px}
+.ouverture address{font-style:normal;font-size:16px;color:var(--craie-2);line-height:1.5}
+.ouverture .lien{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin:-6px 0 -10px;font-size:16px;font-weight:700}
+@media (max-width:819px){
+  .hero{padding:44px 0 52px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px;max-width:608px}
+  .hero-texte{align-items:center;text-align:center;gap:18px}
+  .hero p.lead{font-size:18px}
+  .actions{justify-content:center}
+}
+@media (max-width:479px){
+  .actions{flex-direction:column;align-self:stretch;gap:12px}
+}
 
 /* Sections */
-section{padding:64px 0;border-top:1px solid var(--filet)}
+section{padding:72px 0;border-top:1px solid var(--filet);scroll-margin-top:var(--nav-h)}
 section .wrap{display:flex;flex-direction:column;gap:28px}
 section h2{font-size:clamp(36px,6vw,54px)}
-.intro{max-width:65ch;color:var(--craie-2)}
+.titre{display:flex;flex-direction:column;gap:10px}
+.intro{max-width:62ch;color:var(--craie-2)}
+@media (max-width:639px){section{padding:52px 0}}
+
+/* L'ardoise des prix : la liste complète des fromages (source des données du carrousel) */
+.prix-liste{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+.prix-liste > li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:4px 16px;padding:22px 0;border-top:1px solid var(--filet)}
+.prix-liste img{grid-column:1/-1;display:block;width:100%;height:auto;aspect-ratio:6/5;object-fit:cover;object-position:var(--cadre);border-radius:14px;background:#000;margin-bottom:12px}
+.prix-liste img.entiere{object-fit:contain}
+.prix-liste h3{font-size:25px}
+.prix-liste .prix{font-family:var(--display);font-size:30px;line-height:1;color:var(--or);white-space:nowrap;font-variant-numeric:tabular-nums}
+.prix-liste .prix small{font-family:var(--body);font-size:14px;font-weight:700}
+.prix-liste .lieu,.prix-liste .desc,.prix-liste .details{grid-column:1/-1}
+.prix-liste .lieu{font-size:15px;font-weight:700;color:var(--craie-2)}
+.prix-liste .desc{font-size:16px}
+.prix-liste .details{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.prix-liste .details li{font-size:14px;line-height:1.4;padding:3px 11px;border-radius:99px;border:1px solid var(--filet);color:var(--craie-2)}
+@media (max-width:719px){.prix-liste{grid-template-columns:1fr}}
 
 /* Carrousel des fromages (plateau en orbite), aux couleurs de l'ardoise */
-section{scroll-margin-top:var(--nav-h,58px)}
-#fromages{padding-bottom:0}
-.dsh-trk{position:relative;width:100%}
-.dsh-root{position:sticky;top:var(--nav-h,58px);height:calc(100svh - var(--nav-h,58px));min-height:460px;overflow:hidden;width:100%;background:var(--ardoise);container-type:inline-size;-webkit-tap-highlight-color:transparent}
+#fromages{padding-bottom:40px}
+.dsh-trk{display:none;position:relative;width:100%}
+.js .dsh-trk{display:block}
+.dsh-root{position:sticky;top:var(--nav-h);height:calc(100vh - var(--nav-h));height:min(calc(100svh - var(--nav-h)),780px);min-height:480px;overflow:hidden;width:100%;background:var(--ardoise);container-type:inline-size;-webkit-tap-highlight-color:transparent}
+/* Sans épinglage : écrans peu hauts (téléphone à l'horizontale) */
+.dsh-trk.fixe .dsh-root{position:relative;top:0;height:580px;min-height:0}
 .dsh-canvas{position:absolute;left:50%;top:50%;width:960px;height:520px;transform:translate(-50%,-50%) scale(var(--dsh-s,1));transform-origin:50% 50%}
 .dsh-arc{position:absolute;left:0;top:0;width:960px;height:520px;overflow:visible;pointer-events:none}
 .dsh-arc path{opacity:.28;transition:fill 1.1s ease}
 .dsh-btn{appearance:none;border:0;background:none;color:inherit;font:inherit;padding:0;margin:0;cursor:pointer}
-.dsh-pager{position:absolute;left:76px;top:172px;display:flex;flex-direction:column;align-items:center;gap:7px}
-.dsh-dot{width:18px;height:12px;display:grid;place-items:center;transition:height .45s cubic-bezier(.3,.7,.2,1)}
-.dsh-dot i{display:block;width:3px;height:3px;border-radius:3px;background:var(--craie);opacity:.45;transition:height .45s cubic-bezier(.3,.7,.2,1),opacity .3s,background .3s}
-.dsh-dot[aria-current]{height:28px}
-.dsh-dot[aria-current] i{height:22px;opacity:1;background:var(--or)}
+.dsh-pager{position:absolute;left:68px;top:150px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.dsh-dot{width:34px;height:26px;display:grid;place-items:center;transition:height .45s cubic-bezier(.3,.7,.2,1)}
+.dsh-dot i{display:block;width:4px;height:4px;border-radius:4px;background:var(--craie);opacity:.55;transition:height .45s cubic-bezier(.3,.7,.2,1),opacity .3s,background .3s}
+.dsh-dot[aria-current]{height:36px}
+.dsh-dot[aria-current] i{height:26px;opacity:1;background:var(--or)}
 .dsh-plates{position:absolute;left:130px;top:82px;width:245px;height:245px;touch-action:pan-y}
-.dsh-orbit{position:absolute;inset:0;transform-origin:69% -217%;visibility:hidden;will-change:transform}
-.dsh-orbit svg{display:block;width:100%;height:100%;filter:drop-shadow(0 16px 22px rgba(0,0,0,.45)) drop-shadow(0 3px 5px rgba(0,0,0,.3))}
+.dsh-orbit{position:absolute;inset:0;transform-origin:69% -217%;visibility:hidden}
+.dsh-meule{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#000;border:2px solid #5A6168;box-shadow:0 0 0 7px #3A4046,0 16px 22px 7px rgba(0,0,0,.45)}
+.dsh-meule img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--rond);transform:scale(var(--zoom,1));transform-origin:44% 50%}
+.dsh-meule img.entiere{object-fit:contain;transform:scale(.94)}
 .dsh-head{position:absolute;left:388px;top:96px;width:330px;height:160px}
 .dsh-hd{position:absolute;inset:0;visibility:hidden}
-.dsh-eye{font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--or);margin:0 0 6px 2px}
+.dsh-eye{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--or);margin:0 0 6px 2px}
 .dsh-t1,.dsh-t2{display:block;white-space:nowrap;margin:0}
 .dsh-t1{font-family:var(--body);font-weight:400;text-transform:uppercase;letter-spacing:.06em;line-height:1.1;color:var(--craie-2);margin-top:8px}
 .dsh-t2{font-family:var(--display);line-height:1.05;margin-top:4px;color:var(--craie)}
-.dsh-acts{position:absolute;left:390px;top:284px;display:flex;gap:32px;font-size:14px;font-weight:700}
-.dsh-act{display:flex;align-items:center;gap:8px;padding:6px 0;color:var(--or);text-decoration:none}
+.dsh-acts{position:absolute;left:390px;top:272px;display:flex;gap:32px;font-size:15px;font-weight:700}
+.dsh-act{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--or);text-decoration:none}
 .dsh-act:hover{color:var(--craie)}
 .dsh-act svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.dsh-card{position:absolute;left:722px;top:118px;width:226px;padding:20px;border-radius:18px;background:var(--ardoise-2);border:1px solid var(--filet)}
+.dsh-card{position:absolute;left:722px;top:104px;width:226px;padding:20px;border-radius:18px;background:var(--ardoise-2);border:1px solid var(--filet)}
 .dsh-bodies{display:grid}
 .dsh-body{grid-area:1/1;visibility:hidden;display:flex;flex-direction:column;gap:12px}
 .dsh-price{align-self:flex-start;border-radius:10px;padding:6px 12px;color:var(--ardoise);font-family:var(--display);font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
 .dsh-price small{font-family:var(--body);font-size:14px;font-weight:700}
-.dsh-desc{font-size:13.5px;line-height:1.45;color:var(--craie);margin:0}
+.dsh-desc{font-size:15px;line-height:1.45;color:var(--craie);margin:0}
 .dsh-tags{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none}
-.dsh-tags li{font-size:11.5px;padding:3px 9px;border-radius:99px;border:1px solid var(--filet);color:var(--craie-2)}
+.dsh-tags li{font-size:12.5px;line-height:1.5;padding:3px 9px;border-radius:99px;border:1px solid var(--filet);color:var(--craie-2)}
 .dsh-strip{position:absolute;left:130px;top:372px;width:560px;height:122px;display:flex;align-items:center}
 .dsh-arrow{width:44px;height:44px;display:grid;place-items:center;flex:none;color:var(--or);border-radius:50%}
 .dsh-arrow:hover{color:var(--craie)}
+.dsh-arrow[aria-disabled="true"]{opacity:.35;cursor:default;color:var(--or)}
 .dsh-arrow svg{width:12px;height:16px;fill:currentColor}
+.dsh-count{display:none}
 .dsh-win{position:relative;width:472px;height:122px;overflow:hidden;flex:none}
 .dsh-track{position:absolute;left:0;top:0;display:flex}
 .dsh-th{width:118px;height:122px;display:flex;justify-content:center;padding-top:3px}
-.dsh-th .dsh-btn{width:100px;height:116px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:7px;padding-top:9px;border:1px solid transparent;transition:background .45s,border-color .45s}
-.dsh-th .dsh-btn[aria-current]{background:var(--ardoise-2);border-color:var(--filet)}
-.dsh-th svg{width:56px;height:56px;transition:transform .45s}
-.dsh-th .dsh-btn[aria-current] svg{transform:scale(1.08)}
-.dsh-th span{font-size:11.5px;line-height:1.25;text-align:center;font-weight:500;color:var(--craie-2);max-width:96px}
+.dsh-th .dsh-btn{width:104px;height:116px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:7px;padding-top:9px;border:1px solid transparent;transition:background .3s,border-color .3s}
+.dsh-th .dsh-btn:hover{border-color:var(--filet)}
+.dsh-th .dsh-btn[aria-current]{background:var(--ardoise-2);border-color:var(--filet-fort)}
+.dsh-th .dsh-meule{width:56px;height:56px;flex:none;box-shadow:0 0 0 2px #3A4046;border-width:1px;transition:transform .45s}
+.dsh-th .dsh-btn:hover .dsh-meule,.dsh-th .dsh-btn[aria-current] .dsh-meule{transform:scale(1.08)}
+.dsh-th span{font-size:12.5px;line-height:1.25;text-align:center;font-weight:500;color:var(--craie-2);max-width:100px}
 .dsh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@container (max-width:639px){
-  .dsh-canvas{position:relative;left:auto;top:auto;width:100%;height:100%;transform:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 16px 18px}
+/* En dessous de 900px, la scène s'empile au lieu de rétrécir (texte toujours lisible) */
+@container (max-width:899px){
+  .dsh-canvas{position:relative;left:auto;top:auto;width:100%;height:100%;transform:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 16px}
   .dsh-arc{width:200%;height:auto;left:-60%;top:-30px}
-  .dsh-pager{left:10px;top:120px}
-  .dsh-plates{position:relative;left:auto;top:auto;width:min(48vw,28svh);height:min(48vw,28svh);flex:none}
-  .dsh-head{position:relative;left:auto;top:auto;width:100%;height:118px;margin-top:12px;flex:none}
+  .dsh-pager,.dsh-acts,.dsh-win{display:none}
+  .dsh-plates{position:relative;left:auto;top:auto;width:min(44vw,24svh,230px);height:min(44vw,24svh,230px);flex:none}
+  .dsh-head{position:relative;left:auto;top:auto;width:100%;height:108px;margin-top:10px;flex:none}
   .dsh-hd{text-align:center;transform:scale(.8);transform-origin:50% 0}
-  .dsh-acts{position:relative;left:auto;top:auto;gap:24px}
-  .dsh-card{position:relative;left:auto;top:auto;width:100%;max-width:420px;margin-top:10px;padding:16px}
-  .dsh-strip{display:none}
+  .dsh-card{position:relative;left:auto;top:auto;width:100%;max-width:420px;padding:16px}
+  .dsh-strip{position:relative;left:auto;top:auto;width:100%;max-width:420px;height:auto;justify-content:space-between;margin-top:8px}
+  .dsh-arrow{border:2px solid var(--filet-fort)}
+  .dsh-trk.fixe .dsh-plates{width:min(44vw,190px);height:min(44vw,190px)}
+  .dsh-count{display:block;font-size:15px;font-weight:700;color:var(--craie-2);font-variant-numeric:tabular-nums}
 }
-@media (prefers-reduced-motion:reduce){.dsh-dot,.dsh-dot i,.dsh-th .dsh-btn,.dsh-th svg,.dsh-arc path{transition:none}}
+@media (prefers-reduced-motion:reduce){.dsh-dot,.dsh-dot i,.dsh-th .dsh-btn,.dsh-th .dsh-meule,.dsh-arc path,.btn{transition:none}}
 
 /* Chiffres */
-.chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.chiffre{background:var(--ardoise-2);border-radius:14px;padding:24px}
-.chiffre strong{display:block;font-family:var(--display);font-weight:400;font-size:44px;line-height:1.1;color:var(--or)}
-.chiffre span{color:var(--craie-2);font-size:17px}
+.chiffres{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.chiffres li{background:var(--ardoise-2);border-radius:14px;padding:24px}
+.chiffres strong{display:block;font-family:var(--display);font-weight:400;font-size:40px;line-height:1.1;color:var(--or)}
+.chiffres span{color:var(--craie-2);font-size:17px}
+@media (max-width:719px){.chiffres{grid-template-columns:1fr;gap:12px}.chiffres li{padding:20px}}
 
 /* Saisons */
-.saisons{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.saisons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}
 .saison{border:2px solid var(--filet);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:10px}
 .saison h3{font-size:30px}
 .saison p{color:var(--craie-2)}
 
 /* Commander */
-.commande{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:start}
+.commande{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:32px;align-items:start}
+.commande-texte{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .commande ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--craie-2)}
+.commande ul strong{color:var(--craie)}
 .calcul{background:var(--ardoise-2);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:14px}
 .calcul h3{font-size:26px}
 .calcul label{font-weight:500}
 .calcul .saisie{display:flex;align-items:center;gap:10px}
-.calcul button{width:48px;height:48px;border-radius:50%;border:2px solid var(--or);background:transparent;color:var(--or);font-size:26px;line-height:1;cursor:pointer;font-family:var(--body)}
+.calcul button{width:48px;height:48px;flex:none;border-radius:50%;border:2px solid var(--or);background:transparent;color:var(--or);font-size:26px;line-height:1;cursor:pointer;font-family:var(--body);touch-action:manipulation}
 .calcul button:hover{background:var(--or);color:var(--ardoise)}
-.calcul input{width:84px;height:48px;text-align:center;font:700 20px var(--body);color:var(--craie);background:var(--ardoise);border:2px solid var(--filet);border-radius:10px}
-.calcul output{font-family:var(--display);font-size:30px;color:var(--or);line-height:1.2}
+.calcul button:disabled{opacity:.4;cursor:default;background:transparent;color:var(--or)}
+.calcul input{width:84px;height:48px;text-align:center;font:700 20px var(--body);color:var(--craie);background:var(--ardoise);border:2px solid var(--filet-fort);border-radius:10px;appearance:textfield;-moz-appearance:textfield}
+.calcul input::-webkit-inner-spin-button,.calcul input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.calcul output{display:block;font-family:var(--display);font-size:30px;color:var(--or);line-height:1.2}
 .calcul small{color:var(--craie-2);font-size:15px}
+html:not(.js) .calcul{display:none}
 
 /* Nous trouver */
-.infos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
-.infos > div{display:flex;flex-direction:column;gap:10px}
+.trouver-grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:40px 48px;align-items:start}
+.photo-chateau{margin:0;grid-column:2;grid-row:1}
+.photo-chateau img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--filet)}
+.infos{grid-column:1;grid-row:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:36px 32px}
+.infos > div:last-child{grid-column:1/-1}
+@media (max-width:819px){
+  .trouver-grille{grid-template-columns:minmax(0,1fr)}
+  .photo-chateau{grid-column:1;width:100%;max-width:560px}
+  .infos{grid-row:2}
+}
+.infos > div{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .infos h3{font-family:var(--body);font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--or)}
-.adresse{font-size:21px;font-weight:700;line-height:1.35}
+.adresse{font-style:normal;font-size:21px;font-weight:700;line-height:1.35}
+.discret{color:var(--craie-2)}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:8px 0;border-bottom:1px solid var(--filet);font-weight:400}
+th,td{text-align:left;vertical-align:top;padding:8px 0;border-bottom:1px solid var(--filet);font-weight:400}
 th{font-weight:700;padding-right:16px}
-.tel{font-family:var(--display);font-size:36px;color:var(--craie);text-decoration:none}
+tr.aujourdhui th,tr.aujourdhui td{color:var(--or);border-bottom-color:var(--or)}
+.tel{display:inline-flex;align-items:center;min-height:48px;font-family:var(--display);font-size:36px;color:var(--craie);text-decoration:none;white-space:nowrap}
 .tel:hover{color:var(--or)}
+.mail{display:inline-block;padding:8px 0;max-width:100%;font-size:16px;overflow-wrap:anywhere}
 
 footer{border-top:1px solid var(--filet);padding:28px 0 40px;color:var(--craie-2);font-size:15px;text-align:center}
 </style>
 </head>
 <body>
 
-<header class="nav">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="nav" id="nav">
   <div class="wrap">
     <a class="brand" href="#accueil">Ferme de Revert</a>
-    <nav aria-label="Navigation principale">
+    <div class="nav-mobile">
+      <a class="nav-appel" href="tel:+33601292370" aria-label="Appeler la ferme au 06 01 29 23 70"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
+      <button type="button" class="nav-menu" id="nav-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+    <nav id="menu" aria-label="Navigation principale">
       <ul>
         <li><a href="#fromages">Nos fromages</a></li>
         <li><a href="#ferme">La ferme</a></li>
@@ -179,34 +313,52 @@ footer{border-top:1px solid var(--filet);padding:28px 0 40px;color:var(--craie-2
   </div>
 </header>
 
-<main>
+<main id="contenu" tabindex="-1">
 <div class="hero" id="accueil">
   <div class="wrap">
-    <div class="eyebrow">Vente directe · Méry, Savoie</div>
-    <h1>Ferme de Revert</h1>
-    <div class="trait" aria-hidden="true"></div>
-    <p class="lead">Fromages fermiers au lait de nos vaches tarines. Notre Beaufort Chalet d'Alpage est fabriqué chaque été en alpage, à Courchevel. Le reste de l'année, la fabrication se fait à Méry.</p>
-    <div class="statut" id="statut" role="status"><span class="point" aria-hidden="true"></span><span id="statut-texte">Mercredi et vendredi 16h – 19h, samedi 10h – 12h et 15h – 19h</span></div>
-    <div class="actions">
-      <a class="btn plein" href="#fromages">Voir nos fromages</a>
-      <a class="btn contour" href="#trouver">Venir à la ferme</a>
+    <div class="hero-texte">
+      <p class="eyebrow">Vente directe · Méry, Savoie</p>
+      <h1>Ferme de Revert</h1>
+      <div class="trait" aria-hidden="true"></div>
+      <p class="lead">Fromages fermiers au lait de nos vaches tarines. Notre Beaufort Chalet d’Alpage est fabriqué chaque été en alpage, à Courchevel. Le reste de l’année, la fabrication se fait à Méry.</p>
+      <div class="actions">
+        <a class="btn plein" href="#fromages">Voir nos fromages et prix</a>
+        <a class="btn contour" href="#trouver">Venir à la ferme</a>
+      </div>
     </div>
+    <aside class="ouverture" aria-labelledby="titre-ouverture">
+      <h2 id="titre-ouverture">Le magasin</h2>
+      <p class="statut" id="statut" role="status" hidden><span class="point" aria-hidden="true"></span><span id="statut-texte"></span></p>
+      <table>
+        <caption class="dsh-sr">Horaires d’ouverture du magasin</caption>
+        <tbody>
+          <tr data-jour="3"><th scope="row">Mercredi</th><td>16&nbsp;h – 19&nbsp;h</td></tr>
+          <tr data-jour="5"><th scope="row">Vendredi</th><td>16&nbsp;h – 19&nbsp;h</td></tr>
+          <tr data-jour="6"><th scope="row">Samedi</th><td>10&nbsp;h – 12&nbsp;h<br>15&nbsp;h – 19&nbsp;h</td></tr>
+        </tbody>
+      </table>
+      <address>8 rue des Sérarges, Le Revert<br>73420 Méry</address>
+      <a class="lien" href="https://www.google.com/maps/search/?api=1&amp;query=8+rue+des+S%C3%A9rarges%2C+73420+M%C3%A9ry" target="_blank" rel="noopener">Itinéraire<span class="dsh-sr"> dans Google Maps (nouvel onglet)</span></a>
+    </aside>
   </div>
 </div>
 
-<section id="fromages">
+<section id="fromages" aria-labelledby="titre-fromages">
   <div class="wrap">
-    <div class="eyebrow">À la coupe, au magasin de la ferme</div>
-    <h2>Nos fromages</h2>
-    <p class="intro">Tout ce que nous vendons sort de notre production : le lait de notre troupeau, transformé par nos soins. Du producteur à votre table, sans intermédiaire.</p>
+    <div class="titre">
+      <p class="eyebrow">À la coupe, au magasin de la ferme</p>
+      <h2 id="titre-fromages">Nos fromages</h2>
+    </div>
+    <p class="intro">Tout ce que nous vendons sort de notre production&nbsp;: le lait de notre troupeau, transformé par nos soins. Du producteur à votre table, sans intermédiaire.</p>
   </div>
+
   <div class="dsh-trk" id="dsh-trk">
-    <div class="dsh-root" id="dsh-root" role="region" aria-roledescription="carrousel" aria-label="Nos fromages" tabindex="0">
+    <div class="dsh-root" id="dsh-root" role="region" aria-roledescription="carrousel" aria-label="Présentation des fromages" tabindex="0">
       <div class="dsh-canvas">
-        <svg class="dsh-arc" viewBox="0 0 960 520" aria-hidden="true"><path id="dsh-arc"></path></svg>
-        <div class="dsh-pager" id="dsh-pager" role="tablist" aria-label="Choisir un fromage"></div>
+        <svg class="dsh-arc" viewBox="0 0 960 520" aria-hidden="true" focusable="false"><path id="dsh-arc"></path></svg>
+        <div class="dsh-pager" id="dsh-pager" role="group" aria-label="Choisir un fromage"></div>
         <div class="dsh-plates" id="dsh-plates"></div>
-        <div class="dsh-head" id="dsh-head" aria-live="polite"></div>
+        <div class="dsh-head" id="dsh-head"></div>
         <div class="dsh-acts">
           <a class="dsh-act" href="#commander"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Commander</a>
           <a class="dsh-act" href="#trouver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Venir à la ferme</a>
@@ -215,92 +367,144 @@ footer{border-top:1px solid var(--filet);padding:28px 0 40px;color:var(--craie-2
         <div class="dsh-strip">
           <button type="button" class="dsh-btn dsh-arrow" id="dsh-prev" aria-label="Fromage précédent"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M11 0v16L0 8z"/></svg></button>
           <div class="dsh-win"><div class="dsh-track" id="dsh-track"></div></div>
+          <span class="dsh-count" id="dsh-count" aria-hidden="true"></span>
           <button type="button" class="dsh-btn dsh-arrow" id="dsh-next" aria-label="Fromage suivant"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M1 0v16l11-8z"/></svg></button>
         </div>
       </div>
       <p class="dsh-sr" id="dsh-live" aria-live="polite"></p>
     </div>
   </div>
+
+  <!-- Pour changer un prix, un texte ou une photo : modifier uniquement cette liste, le carrousel et le calculateur la suivent.
+       --cadre règle le recadrage dans la liste, --rond celui du plateau rond. -->
+  <div class="wrap">
+    <ul class="prix-liste" id="prix-liste" aria-label="Tous nos fromages et leurs prix">
+      <li data-t1="Tomme de vache" data-t2="Fermière" data-accent="#D8CBB0">
+        <img class="entiere" style="--cadre:50% 50%;--rond:50% 50%" src="images/tomme-fermiere.jpg" width="387" height="352" loading="lazy" decoding="async" alt="Tomme fermière entière, surmontée d’une demi-tomme montrant sa pâte claire">
+        <h3>Tomme fermière</h3>
+        <p class="prix"><span class="montant">13</span>&nbsp;€ <small>/kg</small></p>
+        <p class="lieu">Fabriquée à Méry</p>
+        <p class="desc">La tomme de la ferme, au lait de nos vaches tarines.</p>
+        <ul class="details"><li>Entière 1,6&nbsp;kg</li><li>Demie 800&nbsp;g</li><li>Quart 400&nbsp;g</li></ul>
+      </li>
+      <li id="raclette" data-t1="Raclette" data-t2="Fermière" data-accent="#F2A65A">
+        <img style="--cadre:50% 25%;--rond:50% 9%" src="images/raclette-fermiere.jpg" width="900" height="1600" loading="lazy" decoding="async" alt="Cave d’affinage : des meules rangées sur des étagères en bois">
+        <h3>Raclette fermière</h3>
+        <p class="prix"><span class="montant">14</span>&nbsp;€ <small>/kg</small></p>
+        <p class="lieu">Fabriquée à Méry</p>
+        <p class="desc">Pour vos soirées raclette. Comptez 250&nbsp;g par personne.</p>
+        <ul class="details"><li>Nature</li><li>Moutarde</li><li>Poivre</li><li>Ail des ours</li><li>Façon morbier</li></ul>
+      </li>
+      <li data-t1="Fromage" data-t2="de Revert" data-accent="#E9C46A">
+        <img style="--cadre:50% 63%;--rond:50% 70%;--zoom:1.3" src="images/fromage-de-revert.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="Deux demi-meules de Fromage de Revert superposées sur une planche, en cave">
+        <h3>Fromage de Revert</h3>
+        <p class="prix"><span class="montant">15</span>&nbsp;€ <small>/kg</small></p>
+        <p class="lieu">Fabriqué à Méry</p>
+        <p class="desc">Notre fromage maison, façon meule de Savoie.</p>
+        <ul class="details"><li>Affiné 6&nbsp;mois</li><li>Meule</li></ul>
+      </li>
+      <li data-t1="Beaufort" data-t2="Chalet d’Alpage" data-accent="#F4E2A0">
+        <img style="--cadre:50% 50%;--rond:50% 50%" src="images/beaufort-chalet-alpage.jpg" width="513" height="461" loading="lazy" decoding="async" alt="Deux parts de Beaufort Chalet d’Alpage à la pâte claire, posées sur du bois">
+        <h3>Beaufort Chalet d’Alpage</h3>
+        <p class="prix"><span class="montant">24</span>&nbsp;€ <small>/kg</small></p>
+        <p class="lieu">Fabriqué l’été en alpage</p>
+        <p class="desc">Fabriqué chaque été en alpage, à Courchevel, puis affiné plus d’un an.</p>
+        <ul class="details"><li>Médaille d’or 2025</li><li>Affiné plus d’un an</li><li>Alpage de Courchevel</li></ul>
+      </li>
+    </ul>
+  </div>
 </section>
 
-<section id="ferme">
+<section id="ferme" aria-labelledby="titre-ferme">
   <div class="wrap">
-    <div class="eyebrow">Derrière le château de Revert</div>
-    <h2>Une ferme de Méry depuis plus de 30 ans</h2>
-    <p class="intro">Beaucoup passent devant sans savoir que l'on y fabrique du fromage. La ferme est installée à la limite entre Méry et Drumettaz, et notre troupeau de tarines donne le lait de tous nos fromages.</p>
-    <div class="chiffres">
-      <div class="chiffre"><strong>+ de 30 ans</strong><span>de présence à Méry</span></div>
-      <div class="chiffre"><strong>90 tarines</strong><span>et un peu plus, toutes laitières</span></div>
-      <div class="chiffre"><strong>Or 2025</strong><span>pour notre Beaufort Chalet d'Alpage</span></div>
+    <div class="titre">
+      <p class="eyebrow">Derrière le château de Revert</p>
+      <h2 id="titre-ferme">Une ferme de Méry depuis plus de 30 ans</h2>
     </div>
+    <p class="intro">Beaucoup passent devant sans savoir que l’on y fabrique du fromage. La ferme est installée à la limite entre Méry et Drumettaz, et notre troupeau de tarines donne le lait de tous nos fromages.</p>
+    <ul class="chiffres">
+      <li><strong>Plus de 30 ans</strong><span>de présence à Méry</span></li>
+      <li><strong>Plus de 90</strong><span>vaches tarines, toutes laitières</span></li>
+      <li><strong>Or 2025</strong><span>pour notre Beaufort Chalet d’Alpage</span></li>
+    </ul>
     <div class="saisons">
       <div class="saison">
-        <div class="eyebrow">Le reste de l'année</div>
+        <p class="eyebrow">Le reste de l’année</p>
         <h3>À Méry</h3>
         <p>Le troupeau est à la ferme. Nous y fabriquons les tommes, les raclettes et le Fromage de Revert.</p>
       </div>
       <div class="saison">
-        <div class="eyebrow">L'été</div>
+        <p class="eyebrow">L’été</p>
         <h3>En alpage à Courchevel</h3>
-        <p>Les vaches montent en altitude. C'est là-haut, au chalet, que naît notre Beaufort Chalet d'Alpage.</p>
+        <p>Les vaches montent en altitude. C’est là-haut, au chalet, que naît notre Beaufort Chalet d’Alpage.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="commander">
+<section id="commander" aria-labelledby="titre-commander">
   <div class="wrap">
-    <div class="eyebrow">Repas, fêtes, cadeaux</div>
-    <h2>Commander</h2>
+    <div class="titre">
+      <p class="eyebrow">Repas, fêtes, cadeaux</p>
+      <h2 id="titre-commander">Commander</h2>
+    </div>
     <div class="commande">
-      <div style="display:flex;flex-direction:column;gap:16px">
-        <p class="intro">Vous pouvez passer commande toute l'année, de deux façons.</p>
+      <div class="commande-texte">
+        <p class="intro">Vous pouvez passer commande toute l’année, de deux façons&nbsp;:</p>
         <ul>
-          <li><strong style="color:var(--craie)">À la ferme</strong>, pendant les horaires d'ouverture.</li>
-          <li><strong style="color:var(--craie)">Par téléphone</strong>, au 06 01 29 23 70.</li>
-          <li><strong style="color:var(--craie)">Plateaux de fromages</strong> préparés sur demande.</li>
+          <li><strong>à la ferme</strong>, pendant les horaires d’ouverture&nbsp;;</li>
+          <li><strong>par téléphone</strong>, au <a href="tel:+33601292370">06&nbsp;01&nbsp;29&nbsp;23&nbsp;70</a>.</li>
         </ul>
+        <p class="intro">Nous préparons aussi des <strong>plateaux de fromages</strong> sur demande.</p>
+        <a class="btn plein" href="tel:+33601292370">Appeler pour commander</a>
       </div>
       <div class="calcul">
-        <h3>Combien de raclette prévoir ?</h3>
+        <h3>Combien de raclette prévoir&nbsp;?</h3>
         <label for="convives">Nombre de convives</label>
         <div class="saisie">
           <button type="button" id="moins" aria-label="Un convive de moins">−</button>
-          <input id="convives" type="number" inputmode="numeric" min="1" max="200" value="6">
+          <input id="convives" type="number" inputmode="numeric" min="1" max="200" step="1" value="6">
           <button type="button" id="plus" aria-label="Un convive de plus">+</button>
         </div>
-        <output id="resultat" for="convives">1,5 kg, environ 21 €</output>
-        <small>Sur la base de 250 g par personne et de 14 € le kilo.</small>
+        <output id="resultat" for="convives">1,5&nbsp;kg, environ 21&nbsp;€</output>
+        <small>Sur la base de 250&nbsp;g par personne et de <span id="prix-raclette">14</span>&nbsp;€ le kilo.</small>
       </div>
     </div>
   </div>
 </section>
 
-<section id="trouver">
+<section id="trouver" aria-labelledby="titre-trouver">
   <div class="wrap">
-    <div class="eyebrow">Magasin à la ferme</div>
-    <h2>Nous trouver</h2>
-    <div class="infos">
-      <div>
-        <h3>Adresse</h3>
-        <p class="adresse">8 rue des Sérarges, Le Revert<br>73420 Méry</p>
-        <p style="color:var(--craie-2)">Juste derrière le château de Revert, à la limite entre Méry et Drumettaz.</p>
-        <p><a href="https://www.google.com/maps/search/?api=1&query=8+Rue+des+Serarges%2C+73420+M%C3%A9ry" target="_blank" rel="noopener">Ouvrir l'itinéraire dans Google Maps</a></p>
-      </div>
-      <div>
-        <h3>Horaires</h3>
-        <table>
-          <tbody>
-            <tr><th scope="row">Mercredi</th><td>16h – 19h</td></tr>
-            <tr><th scope="row">Vendredi</th><td>16h – 19h</td></tr>
-            <tr><th scope="row">Samedi</th><td>10h – 12h et 15h – 19h</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div>
-        <h3>Contact</h3>
-        <a class="tel" href="tel:+33601292370">06 01 29 23 70</a>
-        <p><a href="mailto:lesfromagesdebellecote@gmail.com">lesfromagesdebellecote@gmail.com</a></p>
+    <div class="titre">
+      <p class="eyebrow">Magasin à la ferme</p>
+      <h2 id="titre-trouver">Nous trouver</h2>
+    </div>
+    <div class="trouver-grille">
+      <figure class="photo-chateau">
+        <img src="images/chateau-de-revert.jpg" width="755" height="1112" loading="lazy" decoding="async" alt="Le château de Revert et ses tours, entre un grand pré vert et des falaises saupoudrées de neige">
+      </figure>
+      <div class="infos">
+        <div>
+          <h3>Adresse</h3>
+          <address class="adresse">8 rue des Sérarges, Le Revert<br>73420 Méry</address>
+          <p class="discret">Juste derrière le château de Revert, à la limite entre Méry et Drumettaz.</p>
+          <a class="btn contour" href="https://www.google.com/maps/search/?api=1&amp;query=8+rue+des+S%C3%A9rarges%2C+73420+M%C3%A9ry" target="_blank" rel="noopener">Ouvrir l’itinéraire<span class="dsh-sr"> dans Google Maps (nouvel onglet)</span></a>
+        </div>
+        <div>
+          <h3>Horaires</h3>
+          <table>
+            <tbody>
+              <tr data-jour="3"><th scope="row">Mercredi</th><td>16&nbsp;h – 19&nbsp;h</td></tr>
+              <tr data-jour="5"><th scope="row">Vendredi</th><td>16&nbsp;h – 19&nbsp;h</td></tr>
+              <tr data-jour="6"><th scope="row">Samedi</th><td>10&nbsp;h – 12&nbsp;h<br>15&nbsp;h – 19&nbsp;h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <a class="tel" href="tel:+33601292370">06 01 29 23 70</a>
+          <a class="mail" href="mailto:lesfromagesdebellecote@gmail.com">lesfromagesdebellecote<wbr>@gmail.com</a>
+        </div>
       </div>
     </div>
   </div>
@@ -313,44 +517,91 @@ footer{border-top:1px solid var(--filet);padding:28px 0 40px;color:var(--craie-2
 
 <script>
 (function(){
-  // Statut d'ouverture, calculé à l'heure de Paris
+  // Menu sur petit écran
+  var nav = document.getElementById('nav'), bouton = document.getElementById('nav-menu');
+  function menu(ouvert){
+    nav.classList.toggle('ouvert', ouvert);
+    bouton.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+    bouton.textContent = ouvert ? 'Fermer' : 'Menu';
+  }
+  bouton.addEventListener('click', function(){ menu(!nav.classList.contains('ouvert')); });
+  document.getElementById('menu').addEventListener('click', function(e){ if(e.target.closest('a')) menu(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && nav.classList.contains('ouvert')){ menu(false); bouton.focus(); } });
+  document.addEventListener('click', function(e){ if(!nav.contains(e.target)) menu(false); });
+  nav.addEventListener('focusout', function(e){ if(e.relatedTarget && !nav.contains(e.relatedTarget)) menu(false); });
+
+  // Rubrique en cours, soulignée dans le menu
+  var liens = [].slice.call(document.querySelectorAll('#menu a'));
+  var rubriques = liens.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var attente = false;
+  function repere(){
+    attente = false;
+    var seuil = nav.offsetHeight + window.innerHeight * 0.35, actif = -1;
+    rubriques.forEach(function(s, i){ if(s.getBoundingClientRect().top <= seuil) actif = i; });
+    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) actif = liens.length - 1;
+    liens.forEach(function(a, i){ if(i === actif) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+  }
+  window.addEventListener('scroll', function(){ if(!attente){ attente = true; requestAnimationFrame(repere); } }, {passive:true});
+  repere();
+
+  // Statut d'ouverture, calculé à l'heure de Paris, actualisé chaque minute.
+  // Les créneaux doivent rester identiques aux tableaux d'horaires et aux données structurées.
   var creneaux = {3:[[16,19]],5:[[16,19]],6:[[10,12],[15,19]]};
   var jours = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
-  try{
-    var parts = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
-    var m = {}; parts.forEach(function(p){m[p.type]=p.value});
-    var j = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(m.weekday);
-    var h = (parseInt(m.hour,10)%24) + parseInt(m.minute,10)/60;
-    var el = document.getElementById('statut'), txt = document.getElementById('statut-texte');
-    var ouvert = null;
-    (creneaux[j]||[]).forEach(function(c){ if(h>=c[0] && h<c[1]) ouvert = c; });
-    if(ouvert){
-      el.classList.add('ouvert');
-      txt.textContent = 'Ouvert en ce moment, jusqu’à ' + ouvert[1] + 'h';
-    }else if(j>=0){
-      var trouve = null;
-      for(var d=0; d<8 && !trouve; d++){
-        var jj = (j+d)%7;
-        (creneaux[jj]||[]).forEach(function(c){ if(!trouve && (d>0 || c[0]>h)) trouve = {d:d,j:jj,h:c[0]}; });
+  function statut(){
+    try{
+      var parts = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+      var m = {}; parts.forEach(function(p){m[p.type]=p.value});
+      var j = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(m.weekday);
+      if(j < 0) return;
+      var h = (parseInt(m.hour,10)%24) + parseInt(m.minute,10)/60;
+      var el = document.getElementById('statut'), txt = document.getElementById('statut-texte');
+      var ouvert = null, message = '';
+      (creneaux[j]||[]).forEach(function(c){ if(h>=c[0] && h<c[1]) ouvert = c; });
+      if(ouvert){
+        message = 'Ouvert en ce moment, jusqu’à ' + ouvert[1] + ' h';
+      }else{
+        var trouve = null;
+        for(var d=0; d<8 && !trouve; d++){
+          var jj = (j+d)%7;
+          (creneaux[jj]||[]).forEach(function(c){ if(!trouve && (d>0 || c[0]>h)) trouve = {d:d,j:jj,h:c[0]}; });
+        }
+        if(trouve){
+          var quand = trouve.d===0 ? 'aujourd’hui' : (trouve.d===1 ? 'demain' : jours[trouve.j]);
+          message = 'Fermé pour le moment · prochaine ouverture ' + quand + ' à ' + trouve.h + ' h';
+        }
       }
-      if(trouve){
-        var quand = trouve.d===0 ? 'aujourd’hui' : (trouve.d===1 ? 'demain' : jours[trouve.j]);
-        txt.textContent = 'Fermé pour le moment · prochaine ouverture ' + quand + ' à ' + trouve.h + 'h';
-      }
-    }
-  }catch(e){}
-
-  // Calcul des quantités de raclette
-  var champ = document.getElementById('convives'), sortie = document.getElementById('resultat');
-  function maj(){
-    var n = Math.max(1, Math.min(200, parseInt(champ.value,10) || 1));
-    var kg = n * 0.25, prix = kg * 14;
-    sortie.textContent = kg.toLocaleString('fr-FR',{maximumFractionDigits:2}) + ' kg, environ ' + prix.toLocaleString('fr-FR',{maximumFractionDigits:2}) + ' €';
+      if(!message) return;
+      el.classList.toggle('ouvert', !!ouvert);
+      if(txt.textContent !== message) txt.textContent = message;
+      el.hidden = false;
+      [].forEach.call(document.querySelectorAll('tr[data-jour]'), function(tr){
+        tr.classList.toggle('aujourdhui', +tr.getAttribute('data-jour') === j);
+      });
+    }catch(e){}
   }
-  function pas(d){ champ.value = Math.max(1, Math.min(200, (parseInt(champ.value,10)||1) + d)); maj(); }
-  document.getElementById('moins').addEventListener('click', function(){pas(-1)});
-  document.getElementById('plus').addEventListener('click', function(){pas(1)});
+  statut();
+  setInterval(statut, 60000);
+
+  // Calcul des quantités de raclette (le prix vient de la liste des fromages)
+  var champ = document.getElementById('convives'), sortie = document.getElementById('resultat');
+  var moins = document.getElementById('moins'), plus = document.getElementById('plus');
+  var tarif = parseFloat(document.querySelector('#raclette .montant').textContent.replace(',','.')) || 14;
+  document.getElementById('prix-raclette').textContent = tarif.toLocaleString('fr-FR');
+  function borne(v){ return Math.max(1, Math.min(200, v)); }
+  function nombre(){ return borne(parseInt(champ.value,10) || 1); }
+  function maj(){
+    var n = nombre(), grammes = n * 250, prix = grammes / 1000 * tarif;
+    var poids = grammes < 1000 ? grammes + ' g' : (grammes/1000).toLocaleString('fr-FR',{maximumFractionDigits:2}) + ' kg';
+    var decimales = Number.isInteger(prix) ? 0 : 2;
+    sortie.textContent = poids + ', environ ' + prix.toLocaleString('fr-FR',{minimumFractionDigits:decimales,maximumFractionDigits:2}) + ' €';
+    moins.disabled = n <= 1; plus.disabled = n >= 200;
+  }
+  function pas(d){ champ.value = borne(nombre() + d); maj(); }
+  moins.addEventListener('click', function(){pas(-1)});
+  plus.addEventListener('click', function(){pas(1)});
   champ.addEventListener('input', maj);
+  champ.addEventListener('change', function(){ champ.value = nombre(); maj(); });
   maj();
 })();
 </script>
@@ -358,51 +609,35 @@ footer{border-top:1px solid var(--filet);padding:28px 0 40px;color:var(--craie-2
 <script>
 (function(){
   // Carrousel des fromages : le défilement de la page fait passer d'un fromage au suivant.
-  var CHEESES=[
-    {t1:'Tomme de vache',t2:'Fermière',label:'Tomme fermière',eye:'Fabriquée à Méry',price:'13',accent:'#D8CBB0',
-     desc:'La tomme de la ferme, au lait de nos vaches tarines.',tags:['Entière 1,6 kg','Demie 800 g','Quart 400 g'],
-     rind:'#8E8473',top:'#A39883',speck:'#C9C0AE'},
-    {t1:'Raclette',t2:'Fermière',label:'Raclette fermière',eye:'Fabriquée à Méry',price:'14',accent:'#F2A65A',
-     desc:'Pour vos soirées raclette. Comptez 250 g par personne.',tags:['Nature','Moutarde','Poivre','Ail des ours','Façon morbier'],
-     rind:'#B9772F',top:'#D69445',speck:'#EDBE7A'},
-    {t1:'Fromage',t2:'de Revert',label:'Fromage de Revert',eye:'Fabriqué à Méry',price:'15',accent:'#E9C46A',
-     desc:'Notre fromage maison, façon meule de Savoie.',tags:['Affiné 6 mois','Meule'],
-     rind:'#9C7434',top:'#C29A4B',speck:'#E3C782'},
-    {t1:'Beaufort',t2:'Chalet d’Alpage',label:'Beaufort Chalet d’Alpage',eye:'Fabriqué l’été en alpage',price:'24',accent:'#F4E2A0',
-     desc:'Fabriqué chaque été en alpage, à Courchevel, puis affiné plus d’un an.',tags:['Médaille d’or 2025','Affiné + d’1 an','Alpage de Courchevel'],
-     rind:'#8A5E30',top:'#B58A4E',speck:'#D9B77C'}
-  ];
+  var CHEESES=[].map.call(document.querySelectorAll('#prix-liste > li'),function(li){
+    function texte(sel){ return li.querySelector(sel).textContent.trim(); }
+    return {
+      t1:li.dataset.t1, t2:li.dataset.t2, label:texte('h3'), eye:texte('.lieu'), price:texte('.montant'), desc:texte('.desc'),
+      tags:[].map.call(li.querySelectorAll('.details li'),function(x){return x.textContent}),
+      accent:li.dataset.accent, photo:li.querySelector('img')
+    };
+  });
   var ARC_REST=[[50,98],[46,124],[60,126],[40,100]], ARC_SWEEP=[38,146];
-  var ORBIT_X=299, ORBIT_Y=-450, ORBIT_R=650, SWING=50, PER=0.7;
+  var ORBIT_X=299, ORBIT_Y=-450, ORBIT_R=650, SWING=50, PER=0.55;
   var n=CHEESES.length, steps=n-1, index=0, shown=0;
   var trk=document.getElementById('dsh-trk'), root=document.getElementById('dsh-root');
-  if(!trk||!root) return;
+  if(!trk||!root||!n) return;
   var arcEl=document.getElementById('dsh-arc'), arc={a0:0,a1:0}, arcJob=0;
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  var running=[];
+  var running=[], pinned=true;
 
-  // Illustration d'une meule vue de dessus, sur son plateau (en attendant de vraies photos)
-  function wheel(c,i){
-    var dots='', seed=i*37+11;
-    function rnd(){ seed=(seed*9301+49297)%233280; return seed/233280; }
-    for(var k=0;k<26;k++){
-      var a=rnd()*Math.PI*2, r=8+rnd()*56, x=100+Math.cos(a)*r, y=100+Math.sin(a)*r;
-      dots+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(1+rnd()*2.2).toFixed(1)+'" fill="'+c.speck+'" opacity="'+(0.25+rnd()*0.4).toFixed(2)+'"/>';
-    }
-    return '<svg viewBox="0 0 200 200" aria-hidden="true">'+
-      '<circle cx="100" cy="100" r="98" fill="#3A4046"/><circle cx="100" cy="100" r="98" fill="none" stroke="#5A6168" stroke-width="2"/>'+
-      '<circle cx="100" cy="100" r="88" fill="none" stroke="#2C3136" stroke-width="3"/>'+
-      '<circle cx="100" cy="100" r="76" fill="'+c.rind+'"/><circle cx="100" cy="100" r="68" fill="'+c.top+'"/>'+dots+
-      '<circle cx="100" cy="100" r="68" fill="none" stroke="'+c.rind+'" stroke-width="1.5" opacity=".6"/>'+
-      '<path d="M100 100 L176 100 A76 76 0 0 0 153.7 46.3 Z" fill="#3A4046"/>'+
-      '<path d="M100 100 L176 100" stroke="#F3E3AE" stroke-width="5" stroke-linecap="round"/>'+
-      '<path d="M100 100 L153.7 46.3" stroke="#E8D391" stroke-width="5" stroke-linecap="round"/></svg>';
+  // Photo du fromage, recadrée en rond sur son plateau
+  function wheel(c){
+    var cadre=document.createElement('span'), img=c.photo.cloneNode();
+    cadre.className='dsh-meule'; cadre.setAttribute('aria-hidden','true');
+    img.alt=''; img.loading='eager'; img.draggable=false;
+    cadre.appendChild(img); return cadre;
   }
   function fit(chars,max,width,em){ return Math.min(max,width/(Math.max(1,chars)*em)); }
   function arcPath(a0,a1){
     var o=[],inn=[],S=48,w=118;
     for(var i=0;i<=S;i++){
-      var t=i/S, a=(a0+(a1-a0)*t)*Math.PI/180, h=(w/2)*Math.pow(Math.sin(Math.PI*t),0.45), c=Math.cos(a), s=Math.sin(a);
+      var t=i/S, a=(a0+(a1-a0)*t)*Math.PI/180, h=(w/2)*Math.pow(Math.max(0,Math.sin(Math.PI*t)),0.45), c=Math.cos(a), s=Math.sin(a);
       o.push((ORBIT_X+c*(ORBIT_R+h)).toFixed(1)+' '+(ORBIT_Y+s*(ORBIT_R+h)).toFixed(1));
       inn.push((ORBIT_X+c*(ORBIT_R-h)).toFixed(1)+' '+(ORBIT_Y+s*(ORBIT_R-h)).toFixed(1));
     }
@@ -413,27 +648,28 @@ footer{border-top:1px solid var(--filet);padding:28px 0 40px;color:var(--craie-2
   // Construction du DOM
   var pager=document.getElementById('dsh-pager'), plates=document.getElementById('dsh-plates'),
       head=document.getElementById('dsh-head'), bodies=document.getElementById('dsh-bodies'),
-      track=document.getElementById('dsh-track'), live=document.getElementById('dsh-live');
+      track=document.getElementById('dsh-track'), live=document.getElementById('dsh-live'),
+      count=document.getElementById('dsh-count'),
+      prev=document.getElementById('dsh-prev'), next=document.getElementById('dsh-next');
   var orbits=[],heads=[],cards=[],dots=[],thumbs=[];
   function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
   CHEESES.forEach(function(c,i){
-    var name=c.t1+' '+c.t2;
-    var d=el('button','dsh-btn dsh-dot','<i></i>'); d.type='button'; d.setAttribute('role','tab'); d.setAttribute('aria-label',name);
+    var d=el('button','dsh-btn dsh-dot','<i></i>'); d.type='button'; d.setAttribute('aria-label',c.label);
     d.addEventListener('click',function(){go(i)}); pager.appendChild(d); dots.push(d);
-    var o=el('div','dsh-orbit',wheel(c,i)); plates.appendChild(o); orbits.push(o);
-    var h=el('div','dsh-hd');
-    h.innerHTML='<p class="dsh-eye"></p><h3 style="margin:0;font:inherit"><span class="dsh-t1"></span><span class="dsh-t2"></span></h3>';
+    var o=el('div','dsh-orbit'); o.appendChild(wheel(c)); plates.appendChild(o); orbits.push(o);
+    var h=el('div','dsh-hd','<p class="dsh-eye"></p><p style="margin:0"><span class="dsh-t1"></span> <span class="dsh-t2"></span></p>');
     h.querySelector('.dsh-eye').textContent=c.eye;
     var t1=h.querySelector('.dsh-t1'), t2=h.querySelector('.dsh-t2');
     t1.textContent=c.t1; t2.textContent=c.t2;
     t1.style.fontSize=fit(c.t1.length,34,330,0.72)+'px'; t2.style.fontSize=fit(c.t2.length,66,325,0.5)+'px';
     head.appendChild(h); heads.push(h);
     var b=el('div','dsh-body');
-    var p=el('div','dsh-price'); p.style.background=c.accent; p.innerHTML=c.price+' € <small>/kg</small>'; b.appendChild(p);
+    var p=el('div','dsh-price'); p.style.background=c.accent; p.textContent=c.price+' € ';
+    p.appendChild(el('small',null,'/kg')); b.appendChild(p);
     var ds=el('p','dsh-desc'); ds.textContent=c.desc; b.appendChild(ds);
     var ul=el('ul','dsh-tags'); c.tags.forEach(function(x){ var li=el('li'); li.textContent=x; ul.appendChild(li); }); b.appendChild(ul);
     bodies.appendChild(b); cards.push(b);
-    var th=el('div','dsh-th'), tb=el('button','dsh-btn',wheel(c,i)); tb.type='button';
+    var th=el('div','dsh-th'), tb=el('button','dsh-btn'); tb.type='button'; tb.appendChild(wheel(c));
     var sp=el('span'); sp.textContent=c.label; tb.appendChild(sp);
     tb.addEventListener('click',function(){go(i)}); th.appendChild(tb); track.appendChild(th); thumbs.push(tb);
   });
@@ -443,12 +679,14 @@ footer{border-top:1px solid var(--filet);padding:28px 0 40px;color:var(--craie-2
     for(var k=0;k<n;k++){
       if(k===i){ dots[k].setAttribute('aria-current','true'); thumbs[k].setAttribute('aria-current','true'); }
       else { dots[k].removeAttribute('aria-current'); thumbs[k].removeAttribute('aria-current'); }
-      dots[k].setAttribute('aria-selected',k===i?'true':'false');
       orbits[k].setAttribute('aria-hidden',k===i?'false':'true');
       heads[k].setAttribute('aria-hidden',k===i?'false':'true');
       cards[k].setAttribute('aria-hidden',k===i?'false':'true');
     }
-    live.textContent='Fromage '+(i+1)+' sur '+n+' : '+CHEESES[i].t1+' '+CHEESES[i].t2+', '+CHEESES[i].price+' euros le kilo';
+    count.textContent=(i+1)+' / '+n;
+    // aria-disabled plutôt que disabled : le bouton garde le focus au clavier
+    prev.setAttribute('aria-disabled',i===0?'true':'false');
+    next.setAttribute('aria-disabled',i===steps?'true':'false');
   }
   function settle(i){
     running.forEach(function(a){ try{a.cancel()}catch(e){} }); running=[];
@@ -459,11 +697,11 @@ footer{border-top:1px solid var(--filet);padding:28px 0 40px;color:var(--craie-2
   }
   function tweenArc(to,ms,ease,then){
     var f0=arc.a0,f1=arc.a1,t0=performance.now();
-    (function step(now){
-      var t=Math.min(1,(now-t0)/ms), e=ease(t);
+    (function step(){
+      var t=Math.min(1,Math.max(0,(performance.now()-t0)/ms)), e=ease(t);
       arc.a0=f0+(to[0]-f0)*e; arc.a1=f1+(to[1]-f1)*e; drawArc();
       if(t<1) arcJob=requestAnimationFrame(step); else if(then) then();
-    })(t0);
+    })();
   }
   var HIDE1='inset(0% 0% 0% 100%)', HIDE2='inset(0% 100% 0% 0%)', SHOW='inset(0% 0% 0% 0%)';
   function swap(from,to,d){
@@ -489,31 +727,34 @@ footer{border-top:1px solid var(--filet);padding:28px 0 40px;color:var(--craie-2
     var mine=running;
     last.finished.then(function(){ if(running===mine) setTimeout(function(){ if(running===mine) settle(to); },120); }).catch(function(){});
   }
-  function select(next,dir){
-    if(next===index) return;
-    var from=shown; index=next; marks(next);
-    if(reduced.matches) settle(next); else swap(from,next,dir);
+  function select(to,dir){
+    if(to===index) return;
+    var from=shown; index=to; marks(to);
+    live.textContent='Fromage '+(to+1)+' sur '+n+' : '+CHEESES[to].label+', '+CHEESES[to].price+' euros le kilo';
+    if(reduced.matches||!root.animate) settle(to); else swap(from,to,dir);
   }
 
   // Défilement : la scène reste épinglée, chaque portion de défilement amène le fromage suivant
-  function navH(){ return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))||58; }
+  function navH(){ return document.getElementById('nav').offsetHeight; }
+  var topOffset=navH();
   function onScroll(){
+    if(!pinned) return;
     var total=trk.offsetHeight-root.offsetHeight; if(total<=0) return;
-    var p=Math.max(0,Math.min(1,(navH()-trk.getBoundingClientRect().top)/total));
+    var p=Math.max(0,Math.min(1,(topOffset-trk.getBoundingClientRect().top)/total));
     var seg=Math.round(p*steps);
     if(seg!==index) select(seg,seg>index?1:-1);
   }
   function go(to,dir){
-    var next=Math.max(0,Math.min(n-1,to)); if(next===index) return;
-    var d=dir||(next>index?1:-1);
-    select(next,d);
-    var r=trk.getBoundingClientRect(), total=trk.offsetHeight-root.offsetHeight, h=navH();
-    if(total>0 && r.top<=h+1 && r.bottom>=h+root.offsetHeight-1){
-      window.scrollTo(0,window.scrollY+r.top-h+total*next/steps);
+    var cible=Math.max(0,Math.min(steps,to)); if(cible===index) return;
+    select(cible,dir||(cible>index?1:-1));
+    var total=trk.offsetHeight-root.offsetHeight;
+    if(pinned && total>0){
+      // Saut immédiat : un défilement animé repasserait par les fromages intermédiaires
+      window.scrollTo({top:window.scrollY+trk.getBoundingClientRect().top-topOffset+total*cible/steps,behavior:'instant'});
     }
   }
-  document.getElementById('dsh-prev').addEventListener('click',function(){go(index-1,-1)});
-  document.getElementById('dsh-next').addEventListener('click',function(){go(index+1,1)});
+  prev.addEventListener('click',function(){go(index-1,-1)});
+  next.addEventListener('click',function(){go(index+1,1)});
   root.addEventListener('keydown',function(e){
     if(e.key==='ArrowRight'){e.preventDefault();go(index+1,1)} else if(e.key==='ArrowLeft'){e.preventDefault();go(index-1,-1)}
   });
@@ -526,11 +767,13 @@ footer{border-top:1px solid var(--filet);padding:28px 0 40px;color:var(--craie-2
   });
 
   function layout(){
-    var nav=document.querySelector('.nav');
-    if(nav) document.documentElement.style.setProperty('--nav-h',nav.offsetHeight+'px');
+    topOffset=navH();
+    document.documentElement.style.setProperty('--nav-h',topOffset+'px');
+    pinned=window.innerHeight>=600;
+    trk.classList.toggle('fixe',!pinned);
     var w=root.clientWidth, h=root.clientHeight;
-    root.style.setProperty('--dsh-s',String(Math.min(w/960,h/520,1.6)));
-    trk.style.height=(root.offsetHeight*(1+steps*PER))+'px';
+    root.style.setProperty('--dsh-s',String(Math.min(w/960,h/520,1.2)));
+    trk.style.height=pinned ? (root.offsetHeight*(1+steps*PER))+'px' : 'auto';
     onScroll();
   }
   marks(0); settle(0); layout();
