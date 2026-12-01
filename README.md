@@ -11,6 +11,8 @@ Site web de la Ferme de Revert
 
 - `images/ardoise.webp` (2560 × 1440, paysage) et `images/ardoise-mobile.webp` (900 × 1950, téléphone tenu droit) : la grande ardoise unique en fond, image de synthèse calculée pour le site.
 
+- `assets/img/chene.webp` et `chene-clair.webp` : le bois des cadres (801 × 801, extrait de la capture Texturize ; la variante claire est une adaptation des couleurs « Light Oak »).
+
 ## Rubriques
 
 - Accueil, avec l'indication d'ouverture du magasin en direct
@@ -24,6 +26,7 @@ Site web de la Ferme de Revert
 - **Fromages, prix et photos** : modifier uniquement la liste `prix-liste` dans `index.html`. Le carrousel et le calculateur la suivent.
 - **Horaires** : à modifier à quatre endroits (carte « Le magasin », tableau « Nous trouver », `creneaux` dans le script, données structurées en tête de fichier), ainsi que dans la balise `description`.
 - **Adresse et téléphone** : rechercher et remplacer dans `index.html`.
+- **Cadres en chêne** : classe `planche-chene`. Chêne clair : ajouter `class="chene-clair"` à la balise `<html>`, ou changer la variable `--oak-texture`.
 
 ## À faire
 

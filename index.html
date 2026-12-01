@@ -55,11 +55,20 @@
   --craie-2:#C9CDD1;
   --or:#E9C46A;
   --pierre:url("images/ardoise.webp"); /* la grande ardoise du fond */
-  --taille:polygon(0 7px,8px 0,22% 2px,24% 0,61% 1px,calc(100% - 13px) 0,100% 10px,calc(100% - 3px) 34%,100% 36%,calc(100% - 1px) 78%,100% calc(100% - 8px),calc(100% - 10px) 100%,68% calc(100% - 3px),66% 100%,31% calc(100% - 1px),11px 100%,0 calc(100% - 12px),3px 57%,0 54%,1px 22%);
+  /* Planches de chêne */
+  --oak-light:#c99a62;   /* miel clair : fond du champ de saisie */
+  --oak-mid:#a87a45;     /* miel soutenu : liseré de la pastille */
+  --oak-grain:#5c3a1c;   /* veine : incisions, contours, survol des boutons */
+  --oak-fond:#b98a52;    /* couleur de secours pendant le chargement de la texture */
+  --oak-voile:rgba(255,240,215,.32); /* voile entre le bois et le texte */
+  --engrave:#2b1a0e;     /* texte gravé */
+  --oak-texture:url("assets/img/chene.webp"); /* variante claire : url("assets/img/chene-clair.webp") */
   --display:'DM Serif Display', Georgia, 'Times New Roman', serif;
   --body:'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --nav-h:68px;
 }
+/* Chêne clair (preset « Light Oak ») : ajouter class="chene-clair" sur la balise <html> */
+:root.chene-clair{--oak-texture:url("assets/img/chene-clair.webp")}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
@@ -136,16 +145,15 @@ p{margin:0;text-wrap:pretty}
 .btn.plein:hover{background:var(--craie);border-color:var(--craie);color:var(--ardoise)}
 .btn.contour{color:var(--or)}
 .btn.contour:hover{color:var(--craie);border-color:var(--craie)}
-.ouverture{background:var(--ardoise-2);border:1px solid var(--filet);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:16px}
+.ouverture{padding:40px 26px 26px;display:flex;flex-direction:column;gap:16px}
 .ouverture h2{font-size:28px}
-.statut{display:flex;align-items:flex-start;gap:10px;border:2px solid var(--filet);border-radius:12px;padding:10px 14px;font-size:16px;font-weight:500;line-height:1.4}
-.statut .point{flex:none;width:10px;height:10px;margin-top:6px;border-radius:50%;background:var(--craie-2)}
-.statut.ouvert{border-color:var(--or)}
-.statut.ouvert .point{background:var(--or)}
+.statut{display:flex;align-items:flex-start;gap:12px;padding:10px 14px;font-size:16px;font-weight:500;line-height:1.4}
+.statut .point{flex:none;width:10px;height:10px;margin-top:6px;border-radius:50%;background:#b0442d;box-shadow:0 0 0 2px #fbf3e4} /* rouge brique : fermé */
+.statut.ouvert .point{background:#2e6a45} /* vert sapin : ouvert */
 .statut[hidden]{display:none}
 .ouverture table{font-size:16px}
-.ouverture address{font-style:normal;font-size:16px;color:var(--craie-2);line-height:1.5}
-.ouverture .lien{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin:-6px 0 -10px;font-size:16px;font-weight:700}
+.ouverture address{font-style:normal;font-size:16px;line-height:1.5}
+.ouverture .lien{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;font-size:16px;font-weight:700}
 @media (max-width:819px){
   .hero{padding:44px 0 52px}
   .hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px;max-width:608px}
@@ -212,14 +220,14 @@ section h2{font-size:clamp(36px,6vw,54px)}
 .dsh-act{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--or);text-decoration:none}
 .dsh-act:hover{color:var(--craie)}
 .dsh-act svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.dsh-card{position:absolute;left:722px;top:104px;width:226px;padding:20px;border-radius:18px;background:var(--ardoise-2);border:1px solid var(--filet)}
+.dsh-card{position:absolute;left:722px;top:104px;width:226px;padding:20px}
 .dsh-bodies{display:grid}
 .dsh-body{grid-area:1/1;visibility:hidden;display:flex;flex-direction:column;gap:12px}
-.dsh-price{align-self:flex-start;border-radius:10px;padding:6px 12px;color:var(--ardoise);font-family:var(--display);font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
+.dsh-price{align-self:flex-start;padding:0 2px 8px;background:linear-gradient(rgba(92,58,28,.75) 0 1px,rgba(255,240,215,.6) 1px 2px) bottom/100% 2px no-repeat!important;font-family:var(--display);font-size:38px;line-height:1.1;font-variant-numeric:tabular-nums} /* prix gravé : prime sur la couleur posée par le script */
 .dsh-price small{font-family:var(--body);font-size:14px;font-weight:700}
-.dsh-desc{font-size:15px;line-height:1.45;color:var(--craie);margin:0}
+.dsh-desc{font-size:15px;line-height:1.45;margin:0}
 .dsh-tags{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none}
-.dsh-tags li{font-size:12.5px;line-height:1.5;padding:3px 9px;border-radius:99px;border:1px solid var(--filet);color:var(--craie-2)}
+.dsh-tags li{font-size:12.5px;font-weight:500;line-height:1.5;padding:3px 9px;border-radius:4px;border:1px solid var(--oak-grain);background:rgba(255,244,222,.4)}
 .dsh-strip{position:absolute;left:130px;top:372px;width:560px;height:122px;display:flex;align-items:center}
 .dsh-arrow{width:44px;height:44px;display:grid;place-items:center;flex:none;color:var(--or);border-radius:50%}
 .dsh-arrow:hover{color:var(--craie)}
@@ -254,33 +262,32 @@ section h2{font-size:clamp(36px,6vw,54px)}
 
 /* Chiffres */
 .chiffres{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.chiffres li{background:var(--ardoise-2);border-radius:14px;padding:24px}
-.chiffres strong{display:block;font-family:var(--display);font-weight:400;font-size:40px;line-height:1.1;color:var(--or)}
-.chiffres span{color:var(--craie-2);font-size:17px}
+.chiffres li{padding:24px}
+.chiffres strong{display:block;font-family:var(--display);font-weight:400;font-size:40px;line-height:1.1}
+.chiffres span{font-size:17px;font-weight:500}
 @media (max-width:719px){.chiffres{grid-template-columns:1fr;gap:12px}.chiffres li{padding:20px}}
 
 /* Saisons */
 .saisons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}
-.saison{border:2px solid var(--filet);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.saison{padding:28px;display:flex;flex-direction:column;gap:10px}
 .saison h3{font-size:30px}
-.saison p{color:var(--craie-2)}
+.saison p:not(.eyebrow){font-weight:500}
 
 /* Commander */
 .commande{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:32px;align-items:start}
 .commande-texte{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .commande ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--craie-2)}
 .commande ul strong{color:var(--craie)}
-.calcul{background:var(--ardoise-2);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.calcul{padding:26px;display:flex;flex-direction:column;gap:14px}
 .calcul h3{font-size:26px}
 .calcul label{font-weight:500}
 .calcul .saisie{display:flex;align-items:center;gap:10px}
-.calcul button{width:48px;height:48px;flex:none;border-radius:50%;border:2px solid var(--or);background:transparent;color:var(--or);font-size:26px;line-height:1;cursor:pointer;font-family:var(--body);touch-action:manipulation}
-.calcul button:hover{background:var(--or);color:var(--ardoise)}
-.calcul button:disabled{opacity:.4;cursor:default;background:transparent;color:var(--or)}
-.calcul input{width:84px;height:48px;text-align:center;font:700 20px var(--body);color:var(--craie);background:var(--ardoise);border:2px solid var(--filet-fort);border-radius:10px;appearance:textfield;-moz-appearance:textfield}
+.calcul button{width:48px;height:48px;flex:none;border-radius:50%;font-size:26px;line-height:1;cursor:pointer;font-family:var(--body);touch-action:manipulation}
+.calcul button:disabled{opacity:.45;cursor:default}
+.calcul input{width:84px;height:48px;text-align:center;font:700 20px var(--body);color:var(--engrave);background:linear-gradient(rgba(255,244,222,.72),rgba(255,244,222,.72)),var(--oak-light);border:1px solid var(--oak-grain);border-radius:4px;box-shadow:inset 0 2px 4px rgba(60,35,10,.35);appearance:textfield;-moz-appearance:textfield}
 .calcul input::-webkit-inner-spin-button,.calcul input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.calcul output{display:block;font-family:var(--display);font-size:30px;color:var(--or);line-height:1.2}
-.calcul small{color:var(--craie-2);font-size:15px}
+.calcul output{display:block;font-family:var(--display);font-size:30px;line-height:1.2}
+.calcul small{font-size:15px;font-weight:500}
 html:not(.js) .calcul{display:none}
 
 /* Nous trouver */
@@ -314,16 +321,44 @@ footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px
 .nav{border-bottom-color:rgba(170,184,198,.28);box-shadow:0 6px 16px rgba(0,0,0,.35)}
 @media (min-width:720px){.js .nav nav{background:none}}
 
-/* Plaques : des morceaux d'ardoise aux bords taillés */
-.ouverture,.calcul,.chiffres li,.saison,.dsh-card{border:0;border-radius:0;clip-path:var(--taille);
-  background:linear-gradient(165deg,rgba(160,182,206,.15),rgba(160,182,206,.06) 45%,rgba(0,0,0,.1)),rgba(24,29,35,.86);
-  box-shadow:inset 0 1px 0 rgba(215,228,240,.22),inset 1px 0 0 rgba(215,228,240,.1),inset 0 -4px 0 rgba(0,0,0,.38),inset -2px 0 0 rgba(0,0,0,.28)}
-/* Deux clous de couvreur sur l'ardoise du magasin */
-.ouverture{position:relative;padding-top:38px}
-.ouverture::before,.ouverture::after{content:"";position:absolute;top:13px;width:11px;height:11px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#f0c9a0,#a8683c 45%,#4a2a18 75%);box-shadow:0 0 0 2px rgba(0,0,0,.45),1px 3px 3px rgba(0,0,0,.5)}
-.ouverture::before{left:18px}
-.ouverture::after{right:18px}
+/* ───── Planches de chêne : tous les cadres du site, une seule pièce de bois chacun ───── */
+:where(.planche-chene){position:relative}
+.planche-chene{isolation:isolate;color-scheme:light;color:var(--engrave);text-shadow:0 1px 0 rgba(255,255,255,.3);
+  background:var(--oak-fond) var(--oak-texture) var(--veinage,50% 50%)/max(600px,100%) auto;
+  border-radius:5px;box-shadow:0 14px 32px rgba(0,0,0,.4)}
+/* voile entre le bois et le texte, et relief des chants */
+.planche-chene::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:var(--oak-voile);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 6px rgba(60,35,10,.35)}
+/* chaque planche montre une autre partie du veinage */
+.ouverture{--veinage:78% 12%}
+.chiffres li:nth-child(1){--veinage:4% 8%}
+.chiffres li:nth-child(2){--veinage:58% 46%}
+.chiffres li:nth-child(3){--veinage:96% 84%}
+.saison:nth-child(1){--veinage:30% 96%}
+.saison:nth-child(2){--veinage:84% 34%}
+.calcul{--veinage:12% 62%}
+.dsh-card{--veinage:46% 100%}
+.planche-chene .eyebrow,.planche-chene a:not(.lien){color:var(--engrave)}
+.planche-chene :focus-visible{outline:3px solid var(--engrave);outline-offset:3px}
+/* Séparateurs : un trait brun incisé (ombre au-dessus, lumière au-dessous) */
+.planche-chene :is(th,td){border-bottom:0;padding-bottom:10px;background-image:linear-gradient(rgba(92,58,28,.75) 0 1px,rgba(255,240,215,.6) 1px 2px);background-position:bottom;background-size:100% 2px;background-repeat:no-repeat}
+.planche-chene th{padding-left:8px}
+.planche-chene td{padding-right:8px;font-weight:500}
+.planche-chene tr.aujourdhui :is(th,td){color:var(--engrave);font-weight:700;background-color:rgba(255,244,222,.55)}
+/* Boutons et liens des planches : fer noir mat */
+.planche-chene :is(button,.lien){background:#221b15;color:#fbf3e4;border:0;text-shadow:none;text-decoration:none;
+  box-shadow:inset 0 1px 0 rgba(255,235,205,.16),0 0 0 1px rgba(20,12,6,.55),0 2px 5px rgba(40,20,5,.4);transition:background-color .2s}
+.planche-chene :is(button,.lien):hover{background:var(--oak-grain);color:#fff8ec}
+.planche-chene button:disabled:hover{background:#221b15}
+.planche-chene .lien{border-radius:4px}
+/* Pastille ouvert / fermé : le même bois, assombri */
+.statut{position:relative;isolation:isolate;border-radius:4px;color:#fbf3e4;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.statut::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:var(--oak-fond) var(--oak-texture) 22% 70%/600px auto;filter:brightness(.5) saturate(.85);
+  box-shadow:0 0 0 1px var(--oak-mid),0 2px 6px rgba(40,20,5,.5)}
+/* Vis en laiton aux deux coins du haut de la planche « Le magasin » */
+.ouverture::after{content:"";position:absolute;top:12px;left:13px;right:13px;height:15px;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(40,20,5,.55));
+  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2016%2016'%3E%3Cdefs%3E%3CradialGradient%20id%3D'l'%20cx%3D'.36'%20cy%3D'.3'%20r%3D'.8'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%23fbe9ac'%2F%3E%3Cstop%20offset%3D'.5'%20stop-color%3D'%23c29a45'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%236d4d1a'%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D'8'%20cy%3D'8'%20r%3D'7.3'%20fill%3D'url(%23l)'%20stroke%3D'%234a3210'%20stroke-width%3D'.9'%2F%3E%3Cg%20transform%3D'rotate(35%208%208)'%3E%3Cpath%20d%3D'M3.6%208h8.8'%20stroke%3D'%234a3210'%20stroke-width%3D'1.9'%20stroke-linecap%3D'round'%2F%3E%3Cpath%20d%3D'M3.9%209.15h8.2'%20stroke%3D'%23fff0bd'%20stroke-opacity%3D'.6'%20stroke-width%3D'.6'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") left center/15px 15px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2016%2016'%3E%3Cdefs%3E%3CradialGradient%20id%3D'l'%20cx%3D'.36'%20cy%3D'.3'%20r%3D'.8'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%23fbe9ac'%2F%3E%3Cstop%20offset%3D'.5'%20stop-color%3D'%23c29a45'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%236d4d1a'%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D'8'%20cy%3D'8'%20r%3D'7.3'%20fill%3D'url(%23l)'%20stroke%3D'%234a3210'%20stroke-width%3D'.9'%2F%3E%3Cg%20transform%3D'rotate(-22%208%208)'%3E%3Cpath%20d%3D'M3.6%208h8.8'%20stroke%3D'%234a3210'%20stroke-width%3D'1.9'%20stroke-linecap%3D'round'%2F%3E%3Cpath%20d%3D'M3.9%209.15h8.2'%20stroke%3D'%23fff0bd'%20stroke-opacity%3D'.6'%20stroke-width%3D'.6'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") right center/15px 15px no-repeat}
 </style>
 </head>
 <body>
@@ -361,7 +396,7 @@ footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px
         <a class="btn contour" href="#trouver">Venir à la ferme</a>
       </div>
     </div>
-    <aside class="ouverture" aria-labelledby="titre-ouverture">
+    <aside class="ouverture planche-chene" aria-labelledby="titre-ouverture">
       <h2 id="titre-ouverture">Le magasin</h2>
       <p class="statut" id="statut" role="status" hidden><span class="point" aria-hidden="true"></span><span id="statut-texte"></span></p>
       <table>
@@ -398,7 +433,7 @@ footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px
           <a class="dsh-act" href="#commander"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Commander</a>
           <a class="dsh-act" href="#trouver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Venir à la ferme</a>
         </div>
-        <div class="dsh-card"><div class="dsh-bodies" id="dsh-bodies"></div></div>
+        <div class="dsh-card planche-chene"><div class="dsh-bodies" id="dsh-bodies"></div></div>
         <div class="dsh-strip">
           <button type="button" class="dsh-btn dsh-arrow" id="dsh-prev" aria-label="Fromage précédent"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M11 0v16L0 8z"/></svg></button>
           <div class="dsh-win"><div class="dsh-track" id="dsh-track"></div></div>
@@ -458,17 +493,17 @@ footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px
     </div>
     <p class="intro">Beaucoup passent devant sans savoir que l’on y fabrique du fromage. La ferme est installée à la limite entre Méry et Drumettaz, et notre troupeau de tarines donne le lait de tous nos fromages.</p>
     <ul class="chiffres">
-      <li><strong>Plus de 30 ans</strong><span>de présence à Méry</span></li>
-      <li><strong>Plus de 90</strong><span>vaches tarines, toutes laitières</span></li>
-      <li><strong>Or 2025</strong><span>pour notre Beaufort Chalet d’Alpage</span></li>
+      <li class="planche-chene"><strong>Plus de 30 ans</strong><span>de présence à Méry</span></li>
+      <li class="planche-chene"><strong>Plus de 90</strong><span>vaches tarines, toutes laitières</span></li>
+      <li class="planche-chene"><strong>Or 2025</strong><span>pour notre Beaufort Chalet d’Alpage</span></li>
     </ul>
     <div class="saisons">
-      <div class="saison">
+      <div class="saison planche-chene">
         <p class="eyebrow">Le reste de l’année</p>
         <h3>À Méry</h3>
         <p>Le troupeau est à la ferme. Nous y fabriquons les tommes, les raclettes et le Fromage de Revert.</p>
       </div>
-      <div class="saison">
+      <div class="saison planche-chene">
         <p class="eyebrow">L’été</p>
         <h3>En alpage à Courchevel</h3>
         <p>Les vaches montent en altitude. C’est là-haut, au chalet, que naît notre Beaufort Chalet d’Alpage.</p>
@@ -493,7 +528,7 @@ footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px
         <p class="intro">Nous préparons aussi des <strong>plateaux de fromages</strong> sur demande.</p>
         <a class="btn plein" href="tel:+33601292370">Appeler pour commander</a>
       </div>
-      <div class="calcul">
+      <div class="calcul planche-chene">
         <h3>Combien de raclette prévoir&nbsp;?</h3>
         <label for="convives">Nombre de convives</label>
         <div class="saisie">
