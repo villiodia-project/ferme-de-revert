@@ -11,7 +11,7 @@ Site web de la Ferme de Revert
 
 - `images/ardoise.webp` (2560 × 1440, paysage) et `images/ardoise-mobile.webp` (900 × 1950, téléphone tenu droit) : la grande ardoise unique en fond, image de synthèse calculée pour le site.
 
-- `assets/img/chene.webp` et `chene-clair.webp` : le bois des cadres (801 × 801, extrait de la capture Texturize ; la variante claire est une adaptation des couleurs « Light Oak »).
+- `assets/img/` : le bois des cadres. `chene-dore.webp` (utilisé, à la teinte des titres), `chene.webp` (miel, extrait de la capture Texturize) et `chene-clair.webp` (adaptation des couleurs « Light Oak »).
 
 ## Rubriques
 
