@@ -7,7 +7,7 @@ Site web de la Ferme de Revert
 
 - `beaufort.html` : la page « Fabrication du Beaufort » (onglet du menu), avec les 11 étapes. Elle reprend les styles communs de `index.html` : si l'on change les couleurs ou le menu, les changer dans les deux fichiers.
 
-- `images/logo/` : le logo de la ferme (médaillon rond : vache Tarine, château de Revert, falaise, Beaufort, ruban « Ferme de Revert »). `logo-ferme-de-revert-chene.png` (1024 × 1024, fond transparent) : le logo avec l'anneau et le ruban dans le chêne miel clair des planches ; les `.webp` du bandeau en sont tirés. `logo-ferme-de-revert.png` est l'original, aux couleurs d'origine.
+- `images/logo/` : le logo de la ferme (médaillon rond : vache Tarine, château de Revert, falaise, Beaufort, ruban « Ferme de Revert »). `logo-ferme-de-revert-chene.png` (1024 × 1024, fond transparent) : le logo avec l'anneau et le ruban dans le chêne miel clair des planches ; les `.webp` du bandeau en sont tirés (96, 160, 256 et 512 px de côté : le navigateur prend la taille adaptée à l'écran). `logo-ferme-de-revert.png` est l'original, aux couleurs d'origine.
 
 - `images/chateau-de-revert.jpg` : la photo du château (rubrique « Nous trouver »). À mettre en ligne avec la page.
 
@@ -32,6 +32,7 @@ Site web de la Ferme de Revert
 - **Horaires** : à modifier à quatre endroits (carte « Le magasin », tableau « Nous trouver », `creneaux` dans le script, données structurées en tête de fichier), ainsi que dans la balise `description`.
 - **Étapes du Beaufort et photos** : modifier la liste `etapes` dans le script de `beaufort.html`. Pour une photo, indiquer son fichier dans `photo` (par exemple `images/beaufort/01-caillage.jpg`).
 - **Menu** : il est présent dans `index.html` et dans `beaufort.html`.
+- **Taille du logo** : il garde la même taille en haut de page comme en faisant défiler : 112 px sur ordinateur, 84 px sur tablette, 56 px sur téléphone. Pour la changer, modifier `--logo` dans les deux fichiers ; sur ordinateur, `--nav-h` (hauteur du bandeau) doit valoir la taille du logo + 12 px.
 - **Adresse et téléphone** : rechercher et remplacer dans `index.html`.
 - **Cadres en chêne** : classe `planche-chene`. Un petit script en fin de page oriente les veines selon la forme (`planche--h` ou `planche--v`). Chêne clair : ajouter `class="chene-clair"` à la balise `<html>`, ou changer `--oak-texture-v` et `--oak-texture-h`.
 

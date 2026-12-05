@@ -108,8 +108,8 @@ p{margin:0;text-wrap:pretty}
   .js .nav ul a[aria-current]{box-shadow:none}
   html:not(.js) .nav{position:static}
 }
-/* Écrans moyens : le menu passe sous le nom de la ferme */
-@media (min-width:720px) and (max-width:979px){
+/* Écrans moyens : le nom, puis le menu en dessous, à droite du logo */
+@media (min-width:720px) and (max-width:1023px){
   :root{--nav-h:97px}
   .nav .wrap{flex-wrap:wrap;gap:0 12px;padding-top:6px;padding-bottom:2px}
   .nav nav{width:100%}
@@ -257,32 +257,37 @@ footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px
 .fin .wrap{align-items:center;gap:20px}
 .fin .actions{justify-content:center}
 
-/* Logo : médaillon rond à gauche du nom. Il déborde sous le bandeau en haut de page,
-   puis se range dans le bandeau dès que l'on fait défiler (classe .defile posée par le script). */
+/* Logo : grand médaillon rond à gauche du nom, toujours de la même taille, en haut de page comme en défilant.
+   Le bandeau prend la hauteur du logo. Pour changer sa taille : --logo (et --nav-h = --logo + 12px sur ordinateur). */
+:root{--logo:56px}
+@media (min-width:720px) and (max-width:1023px){:root{--logo:84px}}
+@media (min-width:1024px){:root{--logo:112px;--nav-h:124px}}
+.nav .wrap{min-height:calc(var(--logo) + 11px)}
 .brand{position:relative;gap:12px}
-.brand .logo{flex:none;display:block;width:52px;height:52px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
-@media (min-width:720px){
-  .brand{padding-left:118px}
-  .brand .logo{position:absolute;left:0;top:-6px;width:106px;height:106px;transition:width .25s,height .25s,top .25s}
-  .nav.defile .brand .logo{top:-4px;width:52px;height:52px}
-  .nav.defile .brand{padding-left:64px;transition:padding .25s}
+.brand .logo{flex:none;display:block;width:var(--logo);height:var(--logo);filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+@media (min-width:1024px){.nav ul{gap:4px 22px}}
+/* Écrans moyens : le logo occupe la hauteur des deux lignes (le nom, puis le menu) */
+@media (min-width:720px) and (max-width:1023px){
+  .nav .wrap{position:relative;padding-left:calc(24px + var(--logo) + 16px)}
+  .brand{position:static}
+  .brand .logo{position:absolute;left:24px;top:50%;transform:translateY(-50%)}
+  .nav ul{gap:4px 14px}
 }
-/* Téléphone : logo, nom et boutons sur une seule ligne ; le nom se réduit un peu sur les petits écrans.
-   Le bouton du menu garde la même largeur avec « Menu » et « Fermer ». */
+@media (min-width:720px) and (max-width:799px){.nav ul a{font-size:15px}}
+/* Téléphone : logo, nom et boutons sur une seule ligne. Le nom se réduit un peu, puis passe sur deux lignes
+   sur les petits écrans. Le bouton du menu garde la même largeur avec « Menu » et « Fermer ». */
 @media (max-width:719px){
+  .js .nav .wrap{flex-wrap:nowrap}
   .nav .wrap{gap:8px}
-  .brand{gap:8px;font-size:clamp(16px,calc(13.16vw - 28.95px),22px)}
-  .brand .logo{width:40px;height:40px;margin:-2px 0}
+  .brand{gap:8px;min-width:0;white-space:normal;line-height:1.05;font-size:clamp(18px,calc(13.5vw - 31.9px),22px)}
+  .nav-mobile{flex:none}
   .nav-mobile > .nav-menu{min-width:80px;padding:0 12px}
 }
 @media (max-width:359px){
   .nav .wrap{gap:6px;padding-left:12px;padding-right:12px}
-  .brand{gap:6px;font-size:clamp(16px,calc(13.16vw - 26.3px),20px)}
-  .brand .logo{width:36px;height:36px}
+  .brand{gap:6px}
   .nav-mobile > .nav-menu{min-width:76px;padding:0 10px}
 }
-@media (min-width:720px) and (max-width:979px){.brand,.nav.defile .brand{padding-left:64px}.brand .logo,.nav.defile .brand .logo{top:-4px;width:52px;height:52px}}
-@media (prefers-reduced-motion:reduce){.brand .logo,.nav.defile .brand{transition:none}}
 
 /* ───── Chêne miel clair : planches, textes d'accent, boutons et bois du logo dans la même teinte ─────
    Même veinage que le chêne miel du ruban, un ton plus clair et un peu moins orangé. */
@@ -315,7 +320,7 @@ footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="index.html"><img class="logo" src="images/logo/logo-160.webp" srcset="images/logo/logo-96.webp 96w, images/logo/logo-160.webp 160w, images/logo/logo-512.webp 512w" sizes="(min-width:720px) 106px, 46px" width="106" height="106" alt="" decoding="async" fetchpriority="high">Ferme de Revert</a>
+    <a class="brand" href="index.html"><img class="logo" src="images/logo/logo-160.webp" srcset="images/logo/logo-96.webp 96w, images/logo/logo-160.webp 160w, images/logo/logo-256.webp 256w, images/logo/logo-512.webp 512w" sizes="(min-width:1024px) 112px, (min-width:720px) 84px, 56px" width="112" height="112" alt="" decoding="async" fetchpriority="high">Ferme de Revert</a>
     <div class="nav-mobile">
       <a class="nav-appel" href="tel:+33601292370" aria-label="Appeler la ferme au 06 01 29 23 70"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
       <button type="button" class="nav-menu" id="nav-menu" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -390,12 +395,6 @@ footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px
 
 <script>
 (function(){
-  // Logo : il se range dans le bandeau dès que l'on fait défiler
-  var navLogo = document.getElementById('nav');
-  function rangeLogo(){ navLogo.classList.toggle('defile', window.scrollY > 24); }
-  window.addEventListener('scroll', rangeLogo, {passive:true});
-  rangeLogo();
-
   // Menu sur petit écran (comme sur l'accueil)
   var nav = document.getElementById('nav'), bouton = document.getElementById('nav-menu');
   function menu(ouvert){
