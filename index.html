@@ -401,29 +401,39 @@ footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px
 @media (min-width:720px) and (max-width:1023px){:root{--logo:84px}}
 @media (min-width:1024px){:root{--logo:112px;--nav-h:124px}}
 .nav .wrap{min-height:calc(var(--logo) + 11px)}
-.brand{position:relative;gap:12px}
-.brand .logo{flex:none;display:block;width:var(--logo);height:var(--logo);filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+.brand{margin-right:auto}
+.logo-lien{flex:none;display:block;width:var(--logo);height:var(--logo);border-radius:50%}
+.logo-lien .logo{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+.js .logo-lien{cursor:zoom-in}
 @media (min-width:1024px){.nav ul{gap:4px 22px}}
 /* Écrans moyens : le logo occupe la hauteur des deux lignes (le nom, puis le menu) */
 @media (min-width:720px) and (max-width:1023px){
   .nav .wrap{position:relative;padding-left:calc(24px + var(--logo) + 16px)}
-  .brand{position:static}
-  .brand .logo{position:absolute;left:24px;top:50%;transform:translateY(-50%)}
+  .logo-lien{position:absolute;left:24px;top:50%;transform:translateY(-50%)}
   .nav ul{gap:4px 14px}
 }
 @media (min-width:720px) and (max-width:799px){.nav ul{column-gap:10px}.nav ul a{font-size:15px}}
+/* Logo en grand : un clic sur le logo du bandeau l'affiche au centre de l'écran. Un clic, Échap ou × le referme. */
+.logo-grand{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--craie);overflow:hidden;cursor:zoom-out}
+.logo-grand[open]{display:grid;place-items:center}
+.logo-grand::backdrop{background:rgba(9,12,16,.88);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.logo-grand img{display:block;width:min(86vw,86vh,720px);height:auto;filter:drop-shadow(0 18px 40px rgba(0,0,0,.6));animation:logo-entree .28s cubic-bezier(.2,.8,.2,1)}
+.logo-fermer{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:48px;height:48px;padding:0;border-radius:50%;border:2px solid var(--or);background:rgba(17,21,26,.85);color:var(--craie);cursor:pointer}
+.logo-fermer svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.logo-fermer:hover{background:var(--or);color:var(--ardoise)}
+@keyframes logo-entree{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.logo-grand img{animation:none}}
 /* Téléphone : logo, nom et boutons sur une seule ligne. Le nom se réduit un peu, puis passe sur deux lignes
    sur les petits écrans. Le bouton du menu garde la même largeur avec « Menu » et « Fermer ». */
 @media (max-width:719px){
   .js .nav .wrap{flex-wrap:nowrap}
   .nav .wrap{gap:8px}
-  .brand{gap:8px;min-width:0;white-space:normal;line-height:1.05;font-size:clamp(18px,calc(13.5vw - 31.9px),22px)}
+  .brand{min-width:0;white-space:normal;line-height:1.05;font-size:clamp(18px,calc(13.5vw - 31.9px),22px)}
   .nav-mobile{flex:none}
   .nav-mobile > .nav-menu{min-width:80px;padding:0 12px}
 }
 @media (max-width:359px){
   .nav .wrap{gap:6px;padding-left:12px;padding-right:12px}
-  .brand{gap:6px}
   .nav-mobile > .nav-menu{min-width:76px;padding:0 10px}
 }
 
@@ -458,7 +468,8 @@ footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#accueil"><img class="logo" src="images/logo/logo-160.webp" srcset="images/logo/logo-96.webp 96w, images/logo/logo-160.webp 160w, images/logo/logo-256.webp 256w, images/logo/logo-512.webp 512w" sizes="(min-width:1024px) 112px, (min-width:720px) 84px, 56px" width="112" height="112" alt="" decoding="async" fetchpriority="high">Ferme de Revert</a>
+    <a class="logo-lien" href="images/logo/logo-1024.webp" aria-label="Voir le logo en grand"><img class="logo" src="images/logo/logo-160.webp" srcset="images/logo/logo-96.webp 96w, images/logo/logo-160.webp 160w, images/logo/logo-256.webp 256w, images/logo/logo-512.webp 512w" sizes="(min-width:1024px) 112px, (min-width:720px) 84px, 56px" width="112" height="112" alt="" decoding="async" fetchpriority="high"></a>
+    <a class="brand" href="#accueil">Ferme de Revert</a>
     <div class="nav-mobile">
       <a class="nav-appel" href="tel:+33601292370" aria-label="Appeler la ferme au 06 01 29 23 70"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
       <button type="button" class="nav-menu" id="nav-menu" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -474,6 +485,12 @@ footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px
     </nav>
   </div>
 </header>
+
+<!-- Logo en grand, ouvert par un clic sur le logo du bandeau -->
+<dialog class="logo-grand" id="logo-grand" aria-label="Logo de la Ferme de Revert">
+  <img src="images/logo/logo-1024.webp" srcset="images/logo/logo-512.webp 512w, images/logo/logo-1024.webp 1024w" sizes="min(86vw, 86vh, 720px)" width="1024" height="1024" alt="Logo de la Ferme de Revert : une vache tarine devant le château de Revert et la falaise, avec un Beaufort et le ruban « Ferme de Revert »" loading="lazy" decoding="async">
+  <button type="button" class="logo-fermer" aria-label="Fermer" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</dialog>
 
 <main id="contenu" tabindex="-1">
 <div class="hero" id="accueil">
@@ -691,6 +708,19 @@ footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && nav.classList.contains('ouvert')){ menu(false); bouton.focus(); } });
   document.addEventListener('click', function(e){ if(!nav.contains(e.target)) menu(false); });
   nav.addEventListener('focusout', function(e){ if(e.relatedTarget && !nav.contains(e.relatedTarget)) menu(false); });
+
+  // Logo : un clic l'affiche en grand au centre de l'écran ; un clic, Échap ou × le referme
+  var logoLien = nav.querySelector('.logo-lien'), logoGrand = document.getElementById('logo-grand');
+  if(logoLien && logoGrand && typeof logoGrand.showModal === 'function'){
+    var logoImage = logoGrand.querySelector('img');
+    var precharger = function(){ logoImage.loading = 'eager'; };
+    logoLien.setAttribute('aria-haspopup', 'dialog');
+    logoLien.addEventListener('pointerenter', precharger, {once:true});
+    logoLien.addEventListener('focus', precharger, {once:true});
+    logoLien.addEventListener('click', function(e){ e.preventDefault(); precharger(); menu(false); logoGrand.showModal(); });
+    logoGrand.addEventListener('click', function(){ logoGrand.close(); });
+    logoGrand.addEventListener('close', function(){ logoLien.focus({preventScroll:true}); });
+  }
 
   // Rubrique en cours, soulignée dans le menu
   var liens = [].slice.call(document.querySelectorAll('#menu a[href^="#"]')); // le lien vers beaufort.html est une autre page
