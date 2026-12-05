@@ -7,7 +7,7 @@ Site web de la Ferme de Revert
 
 - `beaufort.html` : la page « Fabrication du Beaufort » (onglet du menu), avec les 11 étapes. Elle reprend les styles communs de `index.html` : si l'on change les couleurs ou le menu, les changer dans les deux fichiers.
 
-- `images/logo/` : le logo de la ferme (médaillon rond : vache Tarine, château de Revert, falaise, Beaufort, ruban « Ferme de Revert »). `logo-ferme-de-revert.png` (1024 × 1024, fond transparent) est le fichier de référence à utiliser partout (réseaux sociaux, impressions) ; les `.webp` sont les tailles du bandeau du site.
+- `images/logo/` : le logo de la ferme (médaillon rond : vache Tarine, château de Revert, falaise, Beaufort, ruban « Ferme de Revert »). `logo-ferme-de-revert-chene.png` (1024 × 1024, fond transparent) : le logo avec l'anneau et le ruban dans le chêne miel clair des planches ; les `.webp` du bandeau en sont tirés. `logo-ferme-de-revert.png` est l'original, aux couleurs d'origine.
 
 - `images/chateau-de-revert.jpg` : la photo du château (rubrique « Nous trouver »). À mettre en ligne avec la page.
 
@@ -15,7 +15,7 @@ Site web de la Ferme de Revert
 
 - `images/ardoise.webp` (2560 × 1440, paysage) et `images/ardoise-mobile.webp` (900 × 1950, téléphone tenu droit) : la grande ardoise unique en fond, image de synthèse calculée pour le site.
 
-- `assets/img/` : le bois des cadres. `chene.webp` et `chene-horizontal.webp` (même bois pivoté de 90°), `chene-clair.webp` et `chene-clair-horizontal.webp` (variante claire). Textures extraites de la capture Texturize (801 × 801), remplaçables sous les mêmes noms.
+- `assets/img/` : le bois des cadres. Utilisé : `chene-miel-clair.webp` et `chene-miel-clair-horizontal.webp` (même bois pivoté de 90°). Autres teintes : `chene-miel` (plus orangé, d'après le ruban du logo), `chene` (miel d'origine), `chene-clair` (variante claire). Textures tirées de la capture Texturize (801 × 801), remplaçables sous les mêmes noms.
 
 ## Rubriques
 
