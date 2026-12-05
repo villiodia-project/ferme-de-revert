@@ -256,6 +256,20 @@ footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px
 .fin{text-align:center}
 .fin .wrap{align-items:center;gap:20px}
 .fin .actions{justify-content:center}
+
+/* Logo : médaillon rond à gauche du nom. Il déborde sous le bandeau en haut de page,
+   puis se range dans le bandeau dès que l'on fait défiler (classe .defile posée par le script). */
+.brand{position:relative;gap:12px}
+.brand .logo{flex:none;display:block;width:52px;height:52px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+@media (min-width:720px){
+  .brand{padding-left:118px}
+  .brand .logo{position:absolute;left:0;top:-6px;width:106px;height:106px;transition:width .25s,height .25s,top .25s}
+  .nav.defile .brand .logo{top:-4px;width:52px;height:52px}
+  .nav.defile .brand{padding-left:64px;transition:padding .25s}
+}
+@media (max-width:719px){.brand .logo{width:46px;height:46px;margin:-4px 0}}
+@media (min-width:720px) and (max-width:979px){.brand,.nav.defile .brand{padding-left:64px}.brand .logo,.nav.defile .brand .logo{top:-4px;width:52px;height:52px}}
+@media (prefers-reduced-motion:reduce){.brand .logo,.nav.defile .brand{transition:none}}
 </style>
 </head>
 <body>
@@ -264,7 +278,7 @@ footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="index.html">Ferme de Revert</a>
+    <a class="brand" href="index.html"><img class="logo" src="images/logo/logo-160.webp" srcset="images/logo/logo-96.webp 96w, images/logo/logo-160.webp 160w, images/logo/logo-512.webp 512w" sizes="(min-width:720px) 106px, 46px" width="106" height="106" alt="" decoding="async" fetchpriority="high">Ferme de Revert</a>
     <div class="nav-mobile">
       <a class="nav-appel" href="tel:+33601292370" aria-label="Appeler la ferme au 06 01 29 23 70"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
       <button type="button" class="nav-menu" id="nav-menu" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -339,6 +353,12 @@ footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px
 
 <script>
 (function(){
+  // Logo : il se range dans le bandeau dès que l'on fait défiler
+  var navLogo = document.getElementById('nav');
+  function rangeLogo(){ navLogo.classList.toggle('defile', window.scrollY > 24); }
+  window.addEventListener('scroll', rangeLogo, {passive:true});
+  rangeLogo();
+
   // Menu sur petit écran (comme sur l'accueil)
   var nav = document.getElementById('nav'), bouton = document.getElementById('nav-menu');
   function menu(ouvert){

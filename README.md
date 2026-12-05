@@ -7,6 +7,8 @@ Site web de la Ferme de Revert
 
 - `beaufort.html` : la page « Fabrication du Beaufort » (onglet du menu), avec les 11 étapes. Elle reprend les styles communs de `index.html` : si l'on change les couleurs ou le menu, les changer dans les deux fichiers.
 
+- `images/logo/` : le logo de la ferme (médaillon rond : vache Tarine, château de Revert, falaise, Beaufort, ruban « Ferme de Revert »). `logo-ferme-de-revert.png` (1024 × 1024, fond transparent) est le fichier de référence à utiliser partout (réseaux sociaux, impressions) ; les `.webp` sont les tailles du bandeau du site.
+
 - `images/chateau-de-revert.jpg` : la photo du château (rubrique « Nous trouver »). À mettre en ligne avec la page.
 
 - `images/` : aussi une photo par fromage (carrousel et liste des prix).
