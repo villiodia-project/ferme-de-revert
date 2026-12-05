@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabrication du Beaufort · Ferme de Revert</title>
+<meta name="description" content="Les étapes de fabrication du Beaufort à la Ferme de Revert : caillage, décaillage, brassage, pressage, saumure et six mois de cave d’affinage.">
+<meta name="theme-color" content="#11151A">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Ferme de Revert">
+<meta property="og:title" content="La fabrication du Beaufort · Ferme de Revert">
+<meta property="og:description" content="Du lait de nos tarines à la cave : chaque étape de la fabrication du Beaufort.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2323272B'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23E9C46A'/%3E%3Cpath d='M32 32H55V22L46 13Z' fill='%2323272B'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="images/ardoise.webp" type="image/webp" media="(min-width:720px), (orientation:landscape)">
+<link rel="preload" as="image" href="images/ardoise-mobile.webp" type="image/webp" media="(max-width:719px) and (orientation:portrait)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Styles communs repris de index.html (ardoise, menu, boutons, planches de chêne) */
+:root{
+  /* Ardoise de fromager : fond anthracite, craie claire, un seul accent doré.
+     Mise en page : une colonne centrale, sections séparées par un filet. */
+  color-scheme: dark;
+  --ardoise:#23272B;
+  --ardoise-2:#2C3136;
+  --filet:#4A5056;
+  --filet-fort:#868E96; /* contours des champs : contraste suffisant sur l'ardoise */
+  --craie:#F5F3EE;
+  --craie-2:#C9CDD1;
+  --or:#CDAF88; /* accent : teinte du bois des cadres */
+  --pierre:url("images/ardoise.webp"); /* la grande ardoise du fond */
+  /* Planches de chêne */
+  --oak-light:#c99a62;   /* miel clair : fond du champ de saisie */
+  --oak-mid:#a87a45;     /* miel soutenu : liseré de la pastille */
+  --oak-grain:#5c3a1c;   /* veine : incisions, contours */
+  --oak-or:#8a6420;      /* vieil or : trait sous les titres de planche */
+  --oak-fond:#b98a52;    /* couleur de secours pendant le chargement de la texture */
+  --oak-voile:rgba(255,240,215,.33); /* voile entre le bois et le texte : 0,33 pour rester lisible sur les noeuds */
+  --engrave:#2b1a0e;     /* texte gravé */
+  --oak-texture-v:url("assets/img/chene.webp");            /* veines verticales */
+  --oak-texture-h:url("assets/img/chene-horizontal.webp"); /* veines horizontales */
+  --display:'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --body:'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --nav-h:68px;
+}
+/* Chêne clair (preset « Light Oak »), pour comparer : ajouter class="chene-clair" sur la balise <html> */
+:root.chene-clair{--oak-texture-v:url("assets/img/chene-clair.webp");--oak-texture-h:url("assets/img/chene-clair-horizontal.webp")}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+html{background:var(--ardoise)}
+/* Fond plein écran : une seule grande ardoise, fixe pendant le défilement et jamais répétée.
+   Un voile léger au centre garde le texte lisible. */
+body::before{content:"";position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(9,12,16,0) 6%,rgba(9,12,16,.2) 28%,rgba(9,12,16,.2) 72%,rgba(9,12,16,0) 94%),
+    var(--pierre) 50% 50%/cover no-repeat}
+@media (max-width:719px){
+  body::before{background:linear-gradient(rgba(9,12,16,.18),rgba(9,12,16,.18)),var(--pierre) 50% 50%/cover no-repeat}
+}
+@media (min-width:720px) and (max-width:1100px){
+  body::before{background:linear-gradient(rgba(9,12,16,.3),rgba(9,12,16,.3)),var(--pierre) 50% 50%/cover no-repeat}
+}
+@media (max-width:719px) and (orientation:portrait){
+  :root{--pierre:url("images/ardoise-mobile.webp")}
+}
+body{margin:0;color:var(--craie);font-family:var(--body);font-size:18px;line-height:1.6}
+a{color:var(--or);text-underline-offset:.18em}
+a:hover{color:var(--craie)}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.wrap{max-width:1008px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--or)}
+.evitement{position:absolute;left:12px;top:-80px;z-index:20;background:var(--or);color:var(--ardoise);padding:10px 16px;border-radius:8px;font-weight:700}
+.evitement:focus{top:12px;color:var(--ardoise)}
+
+/* Navigation */
+.nav{position:sticky;top:0;z-index:10;background:var(--ardoise);border-bottom:1px solid var(--filet)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:67px}
+.brand{display:inline-flex;align-items:center;min-height:44px;font-family:var(--display);font-size:24px;line-height:1.1;color:var(--craie);text-decoration:none;white-space:nowrap}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px 26px}
+.nav ul a{display:flex;align-items:center;min-height:44px;color:var(--craie-2);text-decoration:none;font-size:16px;font-weight:500}
+.nav ul a:hover,.nav ul a[aria-current]{color:var(--or)}
+.nav ul a[aria-current]{box-shadow:inset 0 -2px 0 var(--or)}
+.nav-mobile{display:none;gap:8px}
+.nav-mobile > *{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--or);font:700 15px var(--body);text-decoration:none;cursor:pointer}
+.nav-mobile .nav-appel{width:44px;padding:0;background:var(--or);color:var(--ardoise)}
+.nav-appel svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav-appel:hover{background:var(--craie);border-color:var(--craie);color:var(--ardoise)}
+.nav-menu{display:none;background:transparent;color:var(--or)}
+.js .nav-menu{display:inline-flex}
+@media (max-width:719px){
+  .nav-mobile{display:flex}
+  .brand{font-size:22px}
+  .nav .wrap{flex-wrap:wrap;padding-left:16px;padding-right:16px}
+  .nav nav{width:100%}
+  .nav ul{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;padding-bottom:8px}
+  /* Avec JavaScript : le menu s'ouvre par le bouton, par-dessus la page */
+  .js .nav nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--ardoise);border-bottom:1px solid var(--filet);box-shadow:0 18px 30px rgba(0,0,0,.35)}
+  .js .nav.ouvert nav{display:block}
+  .js .nav ul{grid-template-columns:1fr;padding:6px 16px 14px;max-height:calc(100svh - 68px);overflow:auto}
+  .js .nav ul a{min-height:52px;font-size:18px;border-bottom:1px solid var(--filet)}
+  .js .nav ul li:last-child a{border-bottom:0}
+  .js .nav ul a[aria-current]{box-shadow:none}
+  html:not(.js) .nav{position:static}
+}
+/* Écrans moyens : le menu passe sous le nom de la ferme */
+@media (min-width:720px) and (max-width:979px){
+  :root{--nav-h:97px}
+  .nav .wrap{flex-wrap:wrap;gap:0 12px;padding-top:6px;padding-bottom:2px}
+  .nav nav{width:100%}
+  .nav ul{justify-content:space-between}
+}
+@media (max-width:359px){
+  .brand{font-size:19px}
+  .nav-mobile > .nav-menu{padding:0 11px}
+}
+
+/* En-tête */
+.hero{padding:72px 0 80px;scroll-margin-top:var(--nav-h)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:center}
+.hero-texte{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.hero h1{font-size:clamp(56px,10vw,108px);line-height:1}
+.trait{width:120px;height:3px;background:var(--or)}
+.hero p.lead{max-width:52ch;font-size:20px;color:var(--craie-2)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border-radius:999px;font-weight:700;font-size:17px;text-align:center;text-decoration:none;border:2px solid var(--or);transition:background .2s,color .2s,border-color .2s,transform .1s}
+.btn:active{transform:translateY(1px)}
+.btn.plein{background:var(--or);color:var(--ardoise)}
+.btn.plein:hover{background:var(--craie);border-color:var(--craie);color:var(--ardoise)}
+.btn.contour{color:var(--or)}
+.btn.contour:hover{color:var(--craie);border-color:var(--craie)}
+.ouverture{padding:40px 26px 26px;display:flex;flex-direction:column;gap:16px}
+.ouverture h2{font-size:28px}
+.statut{display:flex;align-items:flex-start;gap:12px;padding:10px 14px;font-size:16px;font-weight:500;line-height:1.4}
+.statut .point{flex:none;width:10px;height:10px;margin-top:6px;border-radius:50%;background:#b0442d;box-shadow:0 0 0 2px #fbf3e4} /* rouge brique : fermé */
+.statut.ouvert .point{background:#2e6a45} /* vert sapin : ouvert */
+.statut[hidden]{display:none}
+.ouverture table{font-size:16px}
+.ouverture address{font-style:normal;font-size:16px;line-height:1.5}
+.ouverture .lien{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;font-size:16px;font-weight:700}
+@media (max-width:819px){
+  .hero{padding:44px 0 52px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px;max-width:608px}
+  .hero-texte{align-items:center;text-align:center;gap:18px}
+  .hero p.lead{font-size:18px}
+  .actions{justify-content:center}
+}
+@media (max-width:479px){
+  .actions{flex-direction:column;align-self:stretch;gap:12px}
+}
+
+/* Sections */
+section{position:relative;padding:72px 0;scroll-margin-top:var(--nav-h)}
+section::before,footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(190,208,226,.34) 18%,rgba(190,208,226,.34) 82%,transparent);pointer-events:none}
+section .wrap{display:flex;flex-direction:column;gap:28px}
+section h2{font-size:clamp(36px,6vw,54px)}
+.titre{display:flex;flex-direction:column;gap:10px}
+.intro{max-width:62ch;color:var(--craie-2)}
+@media (max-width:639px){section{padding:52px 0}}
+
+footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px;text-align:center}
+
+/* En-tête et menu : un aplat sombre et calme */
+.nav{background:#11151a}
+.js .nav nav{background:#11151a}
+.nav{border-bottom-color:rgba(170,184,198,.28);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+@media (min-width:720px){.js .nav nav{background:none}}
+
+/* ───── Planches de chêne : tous les cadres du site, une seule pièce de bois chacun ───── */
+:where(.planche-chene){position:relative}
+.planche-chene{isolation:isolate;color-scheme:light;color:var(--engrave);text-shadow:0 1px 0 rgba(255,255,255,.3);
+  --veines:var(--oak-texture-h);
+  background-color:var(--oak-fond);background-image:var(--veines);background-position:var(--veinage,50% 50%);
+  border-radius:5px;box-shadow:0 14px 32px rgba(0,0,0,.4)}
+/* Orientation : les veines suivent la plus grande dimension (classes posées par le script en fin de page),
+   et le motif est légèrement étiré dans ce sens pour allonger la planche */
+.ouverture,.dsh-card{--veines:var(--oak-texture-v)}
+.planche-chene{background-size:max(780px,130%) max(600px,100%)}
+.dsh-card{background-size:max(600px,100%) max(780px,130%)}
+.planche-chene.planche--h{--veines:var(--oak-texture-h);background-size:max(780px,130%) max(600px,100%)}
+.planche-chene.planche--v{--veines:var(--oak-texture-v);background-size:max(600px,100%) max(780px,130%)}
+.ouverture.planche-chene{background-size:max(600px,100%) auto} /* « Le magasin » : veinage à son échelle, sans étirement */
+/* voile entre le bois et le texte, et relief des chants */
+.planche-chene::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:var(--oak-voile);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 8px rgba(60,35,10,.4)}
+/* chaque planche montre une autre partie du veinage */
+/* Très légère inclinaison (pas sur téléphone). Les planches de « La ferme » restent droites, pour s'aligner entre elles. */
+@media (min-width:720px){
+  .planche-chene{rotate:var(--penche,0deg)}
+  .dsh-card{--penche:.5deg}
+  .calcul{--penche:-.5deg}
+}
+.planche-chene .eyebrow,.planche-chene a:not(.lien){color:var(--engrave)}
+.planche-chene :focus-visible{outline:3px solid var(--engrave);outline-offset:3px}
+/* Court trait vieil or sous chaque titre de planche */
+.saison h3::after,.calcul h3::after,.chiffres strong::after{content:"";display:block;width:48px;height:3px;margin-top:8px;border-radius:2px;background:var(--oak-or)}
+/* Séparateurs : un trait brun incisé (ombre au-dessus, lumière au-dessous) */
+.planche-chene table{border-collapse:separate;border-spacing:0}
+.planche-chene :is(th,td){padding-bottom:10px;border-bottom:1px solid rgba(255,240,215,.65);box-shadow:inset 0 -1px 0 rgba(92,58,28,.75)}
+.planche-chene th{padding-left:8px}
+.planche-chene td{padding-right:8px;font-weight:500}
+.planche-chene tr.aujourdhui :is(th,td){color:var(--engrave);font-weight:700;background-color:rgba(255,244,222,.55)}
+/* Boutons des planches : noir mat */
+.planche-chene :is(button,.lien){background:#161210;color:#fbf3e4;border:0;border-radius:4px;text-shadow:none;text-decoration:none;
+  box-shadow:inset 0 1px 0 rgba(255,235,205,.12),0 2px 5px rgba(40,20,5,.4);transition:background-color .2s}
+.planche-chene :is(button,.lien):hover{background:#3a2f26;color:#fff8ec}
+.planche-chene button:disabled:hover{background:#161210}
+.planche-chene .lien{background:#221b15;box-shadow:inset 0 1px 0 rgba(255,235,205,.16),0 0 0 1px rgba(20,12,6,.55),0 2px 5px rgba(40,20,5,.4)}
+.planche-chene .lien:hover{background:var(--oak-grain)}
+@media (prefers-reduced-motion:reduce){.planche-chene :is(button,.lien){transition:none}}
+
+/* ───── Page « Fabrication du Beaufort » ───── */
+.hero .wrap{grid-template-columns:minmax(0,1fr) 360px}
+.hero h1{font-size:clamp(46px,7vw,84px);line-height:1.02}
+.cles{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.cles li{border:2px solid var(--filet-fort);border-radius:999px;padding:6px 16px;font-size:16px;font-weight:500;white-space:nowrap;background:rgba(17,21,26,.55)}
+.cles strong{color:var(--or)}
+.meule-planche{padding:26px 18px 18px;--veinage:40% 70%}
+.meule{display:block;width:100%;height:auto}
+@media (max-width:819px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.cles{justify-content:center}.meule-planche{max-width:380px;width:100%;margin:0 auto}}
+
+.frise{position:sticky;top:var(--nav-h);z-index:5;background:rgba(17,21,26,.92);border-bottom:1px solid rgba(170,184,198,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.frise ol{position:relative;list-style:none;margin:0 auto;padding:10px 24px;max-width:1008px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+.frise li{flex:none}
+.frise a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--filet);color:var(--craie);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
+.frise a:hover,.frise a.actif{border-color:var(--or);color:var(--or)}
+.frise b{font-family:var(--display);font-weight:400;font-size:18px;color:var(--or)}
+@media (max-width:719px){.frise{top:68px}.frise ol{padding:8px 16px}}
+
+.etapes{padding:16px 0 40px}
+.etapes::before{display:none}
+.etape{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:60px 0;scroll-margin-top:calc(var(--nav-h) + 72px)}
+.etape + .etape{border-top:1px solid rgba(190,208,226,.22)}
+.etape:nth-child(even) .photo{order:2}
+.photo{margin:0;display:flex;flex-direction:column;gap:12px}
+.cadre{padding:14px}
+.vitre{aspect-ratio:4/3;border-radius:3px;overflow:hidden;background:#1a1e23;box-shadow:inset 0 2px 8px rgba(0,0,0,.6),0 0 0 1px rgba(40,22,8,.6);display:grid;place-items:center}
+.vitre img{width:100%;height:100%;object-fit:cover;display:block}
+.vide{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--craie-2);font-size:15px;text-shadow:none}
+.vide svg{width:44px;height:44px;stroke:var(--or);fill:none;stroke-width:1.6}
+.photo figcaption{font-size:15px;color:var(--craie-2)}
+.texte{display:flex;flex-direction:column;gap:16px}
+.num{font-family:var(--display);font-size:64px;line-height:1;color:var(--or)}
+.texte h2{font-size:clamp(32px,4.4vw,46px)}
+.texte p{color:var(--craie-2);max-width:56ch}
+.donnees{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:4px 0 0;padding:0}
+.donnees li{background:rgba(17,21,26,.7);border:1px solid var(--filet);border-radius:6px;padding:5px 12px;font-size:15px;font-weight:700;white-space:nowrap}
+.encart{border-left:3px solid var(--or);padding:2px 0 2px 16px;font-size:16px}
+@media (max-width:719px){.etape{grid-template-columns:minmax(0,1fr);gap:22px;padding:44px 0}.etape:nth-child(even) .photo{order:0}.num{font-size:48px}.cadre{padding:10px}}
+
+.fin{text-align:center}
+.fin .wrap{align-items:center;gap:20px}
+.fin .actions{justify-content:center}
+</style>
+</head>
+<body>
+
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Ferme de Revert</a>
+    <div class="nav-mobile">
+      <a class="nav-appel" href="tel:+33601292370" aria-label="Appeler la ferme au 06 01 29 23 70"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
+      <button type="button" class="nav-menu" id="nav-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+    <nav id="menu" aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html#fromages">Nos fromages</a></li>
+        <li><a href="index.html#ferme">La ferme</a></li>
+        <li><a href="beaufort.html" aria-current="page">Fabrication du Beaufort</a></li>
+        <li><a href="index.html#commander">Commander</a></li>
+        <li><a href="index.html#trouver">Nous trouver</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-texte">
+      <p class="eyebrow">Du lait de nos tarines à la cave</p>
+      <h1>La fabrication du Beaufort</h1>
+      <div class="trait" aria-hidden="true"></div>
+      <p class="lead">Le Beaufort se fabrique au lait cru, juste après la traite, dans un grand chaudron en cuivre. Voici, étape par étape, ce qui se passe à la fromagerie avant qu’une meule n’arrive à la coupe.</p>
+      <ul class="cles">
+        <li><strong>11</strong> étapes</li>
+        <li><strong>33 °C</strong> puis <strong>54 °C</strong></li>
+        <li><strong>24 h</strong> sous presse</li>
+        <li><strong>6 mois</strong> en cave</li>
+      </ul>
+    </div>
+    <div class="planche-chene meule-planche">
+      <svg class="meule" viewBox="0 0 420 300" role="img" aria-label="Illustration d’une meule de Beaufort au talon creusé, avec sa plaque de caséine">
+        <defs>
+          <linearGradient id="croute" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7B866"/><stop offset="1" stop-color="#9C6A33"/></linearGradient>
+          <linearGradient id="dessus" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4D58E"/><stop offset="1" stop-color="#D09A4E"/></linearGradient>
+        </defs>
+        <ellipse cx="210" cy="262" rx="176" ry="22" fill="#2b1a0e" opacity=".35"/>
+        <path d="M60 110 Q46 172 60 236 Q210 268 360 236 Q374 172 360 110 Z" fill="url(#croute)" stroke="#6e4a22" stroke-width="2"/>
+        <ellipse cx="210" cy="110" rx="150" ry="40" fill="url(#dessus)" stroke="#a8773a" stroke-width="2"/>
+        <ellipse cx="210" cy="110" rx="132" ry="33" fill="none" stroke="#c38f48" stroke-width="1.5" opacity=".7"/>
+        <rect x="180" y="160" width="60" height="32" rx="6" fill="#2E6FB0" stroke="#1E4E80" stroke-width="2"/>
+        <text x="210" y="182" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="700" font-size="15" fill="#fff">73</text>
+        <path d="M72 126 Q62 172 72 222" stroke="#F7DD9E" stroke-width="5" fill="none" opacity=".5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<nav class="frise" aria-label="Étapes de fabrication"><ol id="frise"></ol></nav>
+
+<section class="etapes" aria-label="Les étapes en détail">
+  <div class="wrap" id="etapes"></div>
+</section>
+
+<section class="fin" aria-labelledby="titre-fin">
+  <div class="wrap">
+    <p class="eyebrow">À la coupe, au magasin de la ferme</p>
+    <h2 id="titre-fin">Goûter le résultat</h2>
+    <p class="intro">Notre Beaufort Chalet d’Alpage est fabriqué l’été en alpage, à Courchevel. Vous le trouvez au magasin de la ferme, à Méry.</p>
+    <div class="actions">
+      <a class="btn plein" href="index.html#fromages">Voir nos fromages et prix</a>
+      <a class="btn contour" href="index.html#trouver">Venir à la ferme</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Ferme de Revert · GAEC de Bellecôte · 8 rue des Sérarges, 73420 Méry</div>
+</footer>
+
+<script>
+(function(){
+  // Menu sur petit écran (comme sur l'accueil)
+  var nav = document.getElementById('nav'), bouton = document.getElementById('nav-menu');
+  function menu(ouvert){
+    nav.classList.toggle('ouvert', ouvert);
+    bouton.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+    bouton.textContent = ouvert ? 'Fermer' : 'Menu';
+  }
+  bouton.addEventListener('click', function(){ menu(!nav.classList.contains('ouvert')); });
+  document.getElementById('menu').addEventListener('click', function(e){ if(e.target.closest('a')) menu(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && nav.classList.contains('ouvert')){ menu(false); bouton.focus(); } });
+  document.addEventListener('click', function(e){ if(!nav.contains(e.target)) menu(false); });
+
+  // Les étapes. Pour ajouter une photo : indiquer son fichier dans "photo", par exemple 'images/beaufort/01-caillage.jpg'.
+  var etapes = [
+    {id:'caillage', titre:'Le caillage', court:'Caillage',
+     texte:['Après la traite des vaches, le lait est vidé dans le chaudron en cuivre.','Il est chauffé à 33 °C, puis on ajoute la présure. Il faut environ 30 minutes pour que le lait caille.'],
+     donnees:['33 °C','Présure','≈ 30 min'],
+     legende:'Le lait caillé, lisse, dans le chaudron en cuivre.', photo:''},
+    {id:'decaillage', titre:'Le décaillage', court:'Décaillage',
+     texte:['Quand le lait a pris la consistance d’un yaourt, le fromager le découpe en petits grains avec le tranche-caillé, un outil à lames.'],
+     donnees:['Grains de caillé'],
+     legende:'Le fromager découpe le caillé avec le tranche-caillé.', photo:''},
+    {id:'brassage', titre:'Le brassage', court:'Brassage',
+     texte:['Le caillé est brassé et chauffé jusqu’à 54 °C.','On continue ensuite à le brasser pendant une trentaine de minutes.'],
+     donnees:['Jusqu’à 54 °C','+ ≈ 30 min de brassage'],
+     legende:'Le brasseur mécanique tourne dans le chaudron.', photo:''},
+    {id:'soutirage', titre:'Le soutirage', court:'Soutirage',
+     texte:['Le fromage est ramassé avec une toile. Le fromager se penche dans le chaudron et passe la toile sous le caillé, au fond du petit-lait.'],
+     donnees:['Toile'],
+     legende:'Les bras dans le petit-lait, le fromager passe la toile sous le caillé.', photo:''},
+    {id:'egouttage', titre:'L’égouttage', court:'Égouttage',
+     texte:['La toile pleine de caillé est soulevée à deux, suspendue à une perche en bois au-dessus du chaudron.','On laisse égoutter le fromage quelques secondes avant de le mettre en cercle.'],
+     donnees:['Quelques secondes'],
+     legende:'Deux fromagers soulèvent la toile au-dessus du chaudron.', photo:''},
+    {id:'mise-en-cercle', titre:'La mise en cercle', court:'Mise en cercle',
+     texte:['Le caillé, toujours dans sa toile, est placé dans un cercle en bois. Le fromager le tasse à la main pour lui donner sa forme, avec le talon creusé propre au Beaufort.'],
+     donnees:['Cercle en bois'],
+     legende:'Le caillé est tassé dans le cercle en bois, sous la presse.', photo:''},
+    {id:'pressage', titre:'Le pressage', court:'Pressage',
+     texte:['La presse est réglée sur le cercle. Le Beaufort reste sous presse vingt-quatre heures.'],
+     donnees:['24 h sous presse'],
+     legende:'Le fromager règle la presse posée sur le cercle.', photo:''},
+    {id:'retournement', titre:'Le retournement', court:'Retournement',
+     texte:['Pendant le pressage, la meule est retournée cinq fois par jour dans son cercle.'],
+     donnees:['5 fois par jour'],
+     legende:'Une main retourne la meule dans son cercle.', photo:''},
+    {id:'table-de-presse', titre:'Le Beaufort sur la table de presse', court:'Marquage',
+     texte:['Une fois démoulée, la meule porte sa plaque de caséine : le numéro du département (73, la Savoie) et le numéro de l’atelier du fabricant. Le fromage est aussi daté.'],
+     donnees:['Plaque de caséine','73 = Savoie'],
+     encart:'Le Beaufort est une AOP (Appellation d’Origine Protégée). Il était déjà AOC depuis 1968.',
+     legende:'Meule démoulée, avec sa plaque de caséine sur le talon.', photo:''},
+    {id:'saumure', titre:'La saumure', court:'Saumure',
+     texte:['Après le pressage, le fromage reste encore douze heures dans son cercle.','Il passe ensuite vingt-quatre heures dans la saumure, un bain d’eau salée.'],
+     donnees:['12 h en cercle','24 h en saumure'],
+     legende:'Les meules cerclées attendent à côté du bac de saumure.', photo:''},
+    {id:'affinage', titre:'La cave d’affinage', court:'Affinage',
+     texte:['Une fois salés, les Beauforts sont posés sur des planches dans la cave.','Deux fois par semaine, chaque meule est frottée, salée et retournée. Il faut six mois d’affinage avant de pouvoir le déguster.'],
+     donnees:['2 soins par semaine','6 mois'],
+     legende:'Dans la cave voûtée, les meules numérotées sur leurs planches.', photo:''}
+  ];
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  var pic = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>';
+
+  document.getElementById('frise').innerHTML = etapes.map(function(e, i){
+    return '<li><a href="#' + e.id + '"><b>' + (i+1) + '</b>' + esc(e.court) + '</a></li>';
+  }).join('');
+
+  document.getElementById('etapes').innerHTML = etapes.map(function(e, i){
+    var image = e.photo
+      ? '<img src="' + esc(e.photo) + '" alt="' + esc(e.legende) + '" loading="lazy" decoding="async">'
+      : '<div class="vide">' + pic + '<span>Photo à venir</span></div>';
+    return '<article class="etape" id="' + e.id + '">' +
+      '<figure class="photo"><div class="cadre planche-chene" style="--veinage:' + ((i*37)%100) + '% ' + ((i*61)%100) + '%"><div class="vitre">' + image + '</div></div>' +
+      '<figcaption>' + esc(e.legende) + '</figcaption></figure>' +
+      '<div class="texte"><div class="num" aria-hidden="true">' + String(i+1).padStart(2,'0') + '</div>' +
+      '<h2>' + esc(e.titre) + '</h2>' +
+      e.texte.map(function(t){ return '<p>' + esc(t) + '</p>'; }).join('') +
+      '<ul class="donnees">' + e.donnees.map(function(d){ return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
+      (e.encart ? '<p class="encart">' + esc(e.encart) + '</p>' : '') +
+      '</div></article>';
+  }).join('');
+
+  // Étape en cours, soulignée dans la frise
+  var ol = document.getElementById('frise');
+  var liens = [].slice.call(ol.querySelectorAll('a'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entrees){
+      entrees.forEach(function(en){
+        if(!en.isIntersecting) return;
+        liens.forEach(function(a){
+          var actif = a.getAttribute('href') === '#' + en.target.id;
+          a.classList.toggle('actif', actif);
+          if(actif) ol.scrollLeft = a.parentNode.offsetLeft - ol.clientWidth/2 + a.offsetWidth/2;
+        });
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    [].forEach.call(document.querySelectorAll('.etape'), function(el){ io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>

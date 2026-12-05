@@ -131,6 +131,13 @@ p{margin:0;text-wrap:pretty}
   .js .nav ul a[aria-current]{box-shadow:none}
   html:not(.js) .nav{position:static}
 }
+/* Écrans moyens : le menu passe sous le nom de la ferme */
+@media (min-width:720px) and (max-width:979px){
+  :root{--nav-h:97px}
+  .nav .wrap{flex-wrap:wrap;gap:0 12px;padding-top:6px;padding-bottom:2px}
+  .nav nav{width:100%}
+  .nav ul{justify-content:space-between}
+}
 @media (max-width:359px){
   .brand{font-size:19px}
   .nav-mobile > .nav-menu{padding:0 11px}
@@ -404,6 +411,7 @@ footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px
       <ul>
         <li><a href="#fromages">Nos fromages</a></li>
         <li><a href="#ferme">La ferme</a></li>
+        <li><a href="beaufort.html">Fabrication du Beaufort</a></li>
         <li><a href="#commander">Commander</a></li>
         <li><a href="#trouver">Nous trouver</a></li>
       </ul>
@@ -629,7 +637,7 @@ footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px
   nav.addEventListener('focusout', function(e){ if(e.relatedTarget && !nav.contains(e.relatedTarget)) menu(false); });
 
   // Rubrique en cours, soulignée dans le menu
-  var liens = [].slice.call(document.querySelectorAll('#menu a'));
+  var liens = [].slice.call(document.querySelectorAll('#menu a[href^="#"]')); // le lien vers beaufort.html est une autre page
   var rubriques = liens.map(function(a){ return document.querySelector(a.getAttribute('href')); });
   var attente = false;
   function repere(){
