@@ -224,17 +224,8 @@ footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px
 .meule{display:block;width:100%;height:auto}
 @media (max-width:819px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.cles{justify-content:center}.meule-planche{max-width:380px;width:100%;margin:0 auto}}
 
-.frise{position:sticky;top:var(--nav-h);z-index:5;background:rgba(17,21,26,.92);border-bottom:1px solid rgba(170,184,198,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.frise ol{position:relative;list-style:none;margin:0 auto;padding:10px 24px;max-width:1008px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
-.frise li{flex:none}
-.frise a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--filet);color:var(--craie);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
-.frise a:hover,.frise a.actif{border-color:var(--or);color:var(--or)}
-.frise b{font-family:var(--display);font-weight:400;font-size:18px;color:var(--or)}
-@media (max-width:719px){.frise{top:68px}.frise ol{padding:8px 16px}}
-
 .etapes{padding:16px 0 40px}
-.etapes::before{display:none}
-.etape{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:60px 0;scroll-margin-top:calc(var(--nav-h) + 72px)}
+.etape{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:60px 0;scroll-margin-top:var(--nav-h)}
 .etape + .etape{border-top:1px solid rgba(190,208,226,.22)}
 .etape:nth-child(even) .photo{order:2}
 .photo{margin:0;display:flex;flex-direction:column;gap:12px}
@@ -370,8 +361,6 @@ footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px
   </div>
 </div>
 
-<nav class="frise" aria-label="Étapes de fabrication"><ol id="frise"></ol></nav>
-
 <section class="etapes" aria-label="Les étapes en détail">
   <div class="wrap" id="etapes"></div>
 </section>
@@ -409,48 +398,48 @@ footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px
 
   // Les étapes. Pour ajouter une photo : indiquer son fichier dans "photo", par exemple 'images/beaufort/01-caillage.jpg'.
   var etapes = [
-    {id:'caillage', titre:'Le caillage', court:'Caillage',
+    {id:'caillage', titre:'Le caillage',
      texte:['Après la traite des vaches, le lait est vidé dans le chaudron en cuivre.','Il est chauffé à 33 °C, puis on ajoute la présure. Il faut environ 30 minutes pour que le lait caille.'],
      donnees:['33 °C','Présure','≈ 30 min'],
      legende:'Le lait caillé, lisse, dans le chaudron en cuivre.', photo:''},
-    {id:'decaillage', titre:'Le décaillage', court:'Décaillage',
+    {id:'decaillage', titre:'Le décaillage',
      texte:['Quand le lait a pris la consistance d’un yaourt, le fromager le découpe en petits grains avec le tranche-caillé, un outil à lames.'],
      donnees:['Grains de caillé'],
      legende:'Le fromager découpe le caillé avec le tranche-caillé.', photo:''},
-    {id:'brassage', titre:'Le brassage', court:'Brassage',
+    {id:'brassage', titre:'Le brassage',
      texte:['Le caillé est brassé et chauffé jusqu’à 54 °C.','On continue ensuite à le brasser pendant une trentaine de minutes.'],
      donnees:['Jusqu’à 54 °C','+ ≈ 30 min de brassage'],
      legende:'Le brasseur mécanique tourne dans le chaudron.', photo:''},
-    {id:'soutirage', titre:'Le soutirage', court:'Soutirage',
+    {id:'soutirage', titre:'Le soutirage',
      texte:['Le fromage est ramassé avec une toile. Le fromager se penche dans le chaudron et passe la toile sous le caillé, au fond du petit-lait.'],
      donnees:['Toile'],
      legende:'Les bras dans le petit-lait, le fromager passe la toile sous le caillé.', photo:''},
-    {id:'egouttage', titre:'L’égouttage', court:'Égouttage',
+    {id:'egouttage', titre:'L’égouttage',
      texte:['La toile pleine de caillé est soulevée à deux, suspendue à une perche en bois au-dessus du chaudron.','On laisse égoutter le fromage quelques secondes avant de le mettre en cercle.'],
      donnees:['Quelques secondes'],
      legende:'Deux fromagers soulèvent la toile au-dessus du chaudron.', photo:''},
-    {id:'mise-en-cercle', titre:'La mise en cercle', court:'Mise en cercle',
+    {id:'mise-en-cercle', titre:'La mise en cercle',
      texte:['Le caillé, toujours dans sa toile, est placé dans un cercle en bois. Le fromager le tasse à la main pour lui donner sa forme, avec le talon creusé propre au Beaufort.'],
      donnees:['Cercle en bois'],
      legende:'Le caillé est tassé dans le cercle en bois, sous la presse.', photo:''},
-    {id:'pressage', titre:'Le pressage', court:'Pressage',
+    {id:'pressage', titre:'Le pressage',
      texte:['La presse est réglée sur le cercle. Le Beaufort reste sous presse vingt-quatre heures.'],
      donnees:['24 h sous presse'],
      legende:'Le fromager règle la presse posée sur le cercle.', photo:''},
-    {id:'retournement', titre:'Le retournement', court:'Retournement',
+    {id:'retournement', titre:'Le retournement',
      texte:['Pendant le pressage, la meule est retournée cinq fois par jour dans son cercle.'],
      donnees:['5 fois par jour'],
      legende:'Une main retourne la meule dans son cercle.', photo:''},
-    {id:'table-de-presse', titre:'Le Beaufort sur la table de presse', court:'Marquage',
+    {id:'table-de-presse', titre:'Le Beaufort sur la table de presse',
      texte:['Une fois démoulée, la meule porte sa plaque de caséine : le numéro du département (73, la Savoie) et le numéro de l’atelier du fabricant. Le fromage est aussi daté.'],
      donnees:['Plaque de caséine','73 = Savoie'],
      encart:'Le Beaufort est une AOP (Appellation d’Origine Protégée). Il était déjà AOC depuis 1968.',
      legende:'Meule démoulée, avec sa plaque de caséine sur le talon.', photo:''},
-    {id:'saumure', titre:'La saumure', court:'Saumure',
+    {id:'saumure', titre:'La saumure',
      texte:['Après le pressage, le fromage reste encore douze heures dans son cercle.','Il passe ensuite vingt-quatre heures dans la saumure, un bain d’eau salée.'],
      donnees:['12 h en cercle','24 h en saumure'],
      legende:'Les meules cerclées attendent à côté du bac de saumure.', photo:''},
-    {id:'affinage', titre:'La cave d’affinage', court:'Affinage',
+    {id:'affinage', titre:'La cave d’affinage',
      texte:['Une fois salés, les Beauforts sont posés sur des planches dans la cave.','Deux fois par semaine, chaque meule est frottée, salée et retournée. Il faut six mois d’affinage avant de pouvoir le déguster.'],
      donnees:['2 soins par semaine','6 mois'],
      legende:'Dans la cave voûtée, les meules numérotées sur leurs planches.', photo:''}
@@ -458,10 +447,6 @@ footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px
 
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   var pic = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>';
-
-  document.getElementById('frise').innerHTML = etapes.map(function(e, i){
-    return '<li><a href="#' + e.id + '"><b>' + (i+1) + '</b>' + esc(e.court) + '</a></li>';
-  }).join('');
 
   document.getElementById('etapes').innerHTML = etapes.map(function(e, i){
     var image = e.photo
@@ -477,23 +462,6 @@ footer{position:relative;padding:28px 0 40px;color:var(--craie-2);font-size:15px
       (e.encart ? '<p class="encart">' + esc(e.encart) + '</p>' : '') +
       '</div></article>';
   }).join('');
-
-  // Étape en cours, soulignée dans la frise
-  var ol = document.getElementById('frise');
-  var liens = [].slice.call(ol.querySelectorAll('a'));
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entrees){
-      entrees.forEach(function(en){
-        if(!en.isIntersecting) return;
-        liens.forEach(function(a){
-          var actif = a.getAttribute('href') === '#' + en.target.id;
-          a.classList.toggle('actif', actif);
-          if(actif) ol.scrollLeft = a.parentNode.offsetLeft - ol.clientWidth/2 + a.offsetWidth/2;
-        });
-      });
-    }, {rootMargin:'-45% 0px -50% 0px'});
-    [].forEach.call(document.querySelectorAll('.etape'), function(el){ io.observe(el); });
-  }
 })();
 </script>
 </body>
